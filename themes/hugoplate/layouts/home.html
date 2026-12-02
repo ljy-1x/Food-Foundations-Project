@@ -185,21 +185,20 @@
           <div class="md:col-10 lg:col-8 xl:col-6 mx-auto mb-12 text-center">
               <p class="mb-6 mt-15 text-base md:text-lg lg:text-xl xl:text-2xl home-text" data-parallax data-parallax-direction="up" data-parallax-speed="0.08">{{ .Params.orgtitle | markdownify }}</p>
           </div>
-          <div class="grid grid-cols-4 gap-1 md:gap-6">
+          <div class="grid grid-cols-6 gap-1 md:gap-6">
             {{ range .Params.orgs }}
                 {{ $orgs := . }}
-                <div class="home-image h-full">
-                <div class="pb-0 pt-0 h-full flex flex-col dark:bg-darkmode-light rounded-lg px-0 py-10" style="background-color: {{ .accent_color | default "transparent" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
+                <div class="home-image h-full max-h-32 min-h-0 overflow-hidden">
+                <div class="flex h-full max-h-full min-h-0 flex-col justify-center rounded-lg px-0 py-2 dark:bg-darkmode-light" style="background-color: {{ .accent_color | default "transparent" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
                     {{ with .button }}
                     {{ if .enable }}
-                      {{ $orgLabel := .label }}
                         <a
-                        class="btn btn-primary home-button inline-flex w-full min-w-0 max-w-full flex-col items-center justify-center self-center px-1 py-1 text-center text-[10px] leading-tight md:w-auto md:px-5 md:py-2 md:text-sm"
+                        class="btn btn-primary home-button inline-flex max-h-full w-full min-w-0 max-w-full flex-col items-center justify-center self-center px-1 py-1 text-center text-[10px] leading-tight md:w-auto md:px-5 md:py-2 md:text-sm"
                         href="{{ .link | absURL }}"
                         {{ if strings.HasPrefix .link `http` }} target="_blank" rel="noopener"{{ end }}
                         style="background-color: {{ .button_color | default "transparent" }}; border: none; color: {{ .button_text_color | default "#fff" }};">
-                        {{ partial "image" (dict "Src" .image "Alt" $orgLabel "Class" "mb-1 h-8 max-w-full object-contain md:mb-2 md:h-20 md:max-w-[180px]") }}
-                        <span class="max-w-full break-words md:max-w-[180px]">{{ .label }}</span>
+                        {{ partial "image" (dict "Src" .image "Alt" "" "Class" "mb-1 h-auto max-h-20 max-w-full object-contain md:mb-2 md:max-w-[180px]") }}
+                        <span class="sr-only">{{ .label }}</span>
                         </a>
                     {{ end }}
                     {{ end }}
