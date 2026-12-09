@@ -1,7 +1,7 @@
 ---
 title: Ahnaf Bhuiyan
 position: Co-Founder
-image: "/images/ahnaf.png"
+image: "/images/ahnaf1.png"
 description: this is meta description
 weight: 2
 social:
