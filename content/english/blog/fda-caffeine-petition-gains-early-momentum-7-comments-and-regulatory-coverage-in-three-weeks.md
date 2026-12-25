@@ -1,6 +1,8 @@
 ---
 meta_title: "FDA Caffeine Labeling Petition: Seven Public Comments"
-description: "Food Foundations Project’s FDA petition on caffeine disclosure in supplements received seven public comments and regulatory coverage in its first three weeks."
+description: "Food Foundations Project’s FDA petition on caffeine disclosure in
+  supplements received seven public comments and regulatory coverage in its
+  first three weeks."
 title: "FDA Caffeine Petition Gains Early Momentum: 7 Comments and Regulatory
   Coverage in Three Weeks"
 date: 2026-08-29T02:51:00.000Z
@@ -16,7 +18,7 @@ draft: false
 
 Earlier this month, Food Foundations’ citizen petition asking the U.S. Food and Drug Administration to require clearer total-caffeine disclosure on dietary supplements entered the federal public docket as FDA-2026-P-8648.
 
-Our first post covered [the original FDA caffeine labeling petition]({{< relref "fda-citizen-petition-total-caffeine-labeling-for-dietary-supplements.md" >}}): why total caffeine can be difficult to identify on some supplement labels, what we asked FDA to change, and how the filing was developed. Since then, the story has moved forward. Within the petition’s first three weeks on the public docket, it received seven public comments, while also attracting attention from an established food and dietary-supplement regulatory publication.
+Our first post covered [the original FDA caffeine labeling petition](/blog/fda-citizen-petition-total-caffeine-labeling-for-dietary-supplements/): why total caffeine can be difficult to identify on some supplement labels, what we asked FDA to change, and how the filing was developed. In its first three weeks on the public docket, the petition received seven public comments and drew the attention of a publication covering food and dietary supplement regulation.
 
 For a newly docketed petition, those first weeks matter. The filing was no longer simply sitting on a federal website. Researchers, professionals, consumers, and people who follow food and supplement regulation were beginning to engage with it publicly.
 
@@ -40,7 +42,7 @@ Every substantive comment adds another perspective to the administrative record 
 
 That distinction matters. A petition begins as a request from its petitioners. A growing comment record means the issue is also being examined and discussed by people outside the group that filed it.
 
-Seven comments in the opening three weeks gave the petition an early record of engagement while the filing was still new. For Food Foundations, that is particularly meaningful because this effort began as a student-led project seeking to turn a straightforward consumer question, *how much caffeine is actually in this product?*, into a concrete federal labeling proposal.
+Those seven comments meant a lot to us. As students, we started by asking, *“How much caffeine is actually in this product?”* We turned that question into a federal labeling proposal.
 
 ### Why the Early Response Matters
 
@@ -64,4 +66,4 @@ If you work in nutrition, medicine, toxicology, pharmacology, pediatrics, public
 
 A useful comment does not need to agree with every part of the petition. Evidence-based support, criticism, suggested revisions, professional experience, and specific examples can all help create a more informative record for FDA to consider.
 
-**The first three weeks produced seven comments and regulatory-industry coverage. The next stage is about continuing to build the strongest public record possible.**
+**The first three weeks brought seven comments and coverage in The Daily Intake. We hope more readers will share their experiences to help build the public record.**

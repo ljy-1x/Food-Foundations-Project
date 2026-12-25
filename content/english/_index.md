@@ -1,6 +1,8 @@
 ---
 meta_title: "NYC Nutrition Education for Kids | Food Foundations Project"
-description: "Food Foundations Project runs free nutrition workshops for NYC children and families. Explore hands-on K–8 lessons on food groups, tasting and food labels."
+description: "Food Foundations Project runs free nutrition workshops for NYC
+  children and families. Explore hands-on K–8 lessons on food groups, tasting
+  and food labels."
 # Banner
 banner:
   title: Nutrition Education for NYC Kids
@@ -13,9 +15,9 @@ features:
   - title: Wholesome Foundations
     background_color: "#FFFFFF"
     image: /images/Board Produce.jpg
-    alt: "Fresh produce arranged for a food literacy lesson"
-    content: The Food Foundations Project helps children understand basic nutrition and
-      feel more comfortable exploring food. Our lessons use straightforward
+    alt: Fresh produce arranged for a food literacy lesson
+    content: The Food Foundations Project helps children understand basic nutrition
+      and feel more comfortable exploring food. Our lessons use straightforward
       explanations and hands-on activities so students can build knowledge and
       curiosity at their own pace.
     button:
@@ -25,12 +27,12 @@ features:
   - title: Our Mission
     background_color: "#EBF5F0"
     image: /images/DSC04730.jpg
-    alt: "Students participating in a Food Foundations nutrition workshop"
-    content: 
-      This project started with encouraging one child to eat cauliflower for the first time. 
-      Now we run workshops for students and parents all across New York City.
-      We aim to give children clear, age-appropriate information about
-      nutrition, encouraging them to try new things without pressure.
+    alt: Students participating in a Food Foundations nutrition workshop
+    content: This project started when we encouraged one child to try cauliflower
+      for the first time. Now we run workshops for students and parents all
+      across New York City. We aim to give children clear, age-appropriate
+      information about nutrition, encouraging them to try new things without
+      pressure.
     button:
       enable: false
       label: Get Started Now
@@ -40,14 +42,13 @@ more:
   - title: Sign Your Child Up!
     background_color: "#E8EDF3"
     image: /images/IMG_7483.jpeg
-    alt: "Children learning about food and healthy habits together"
+    alt: Children learning about food and healthy habits together
     content: >
       This form is for parents and guardians interested in Food Foundations, our
-      student-led pilot program for children. The program offers positive,
-      age-appropriate, low-pressure support with nutrition habits, trying
-      unfamiliar foods, and developing a more balanced relationship with eating.
-      Your answers help us learn a little about your child and contact you about
-      possible participation.
+      student-led pilot program for children. The program helps children build
+      healthy habits, try unfamiliar foods, and develop a more balanced
+      relationship with eating at their own pace. Your answers help us learn a
+      little about your child and contact you about possible participation.
     button:
       enable: true
       label: Click Here!
@@ -55,21 +56,21 @@ more:
   - title: For Organizations
     background_color: "#FFFFFF"
     image: /images/guys_holding_poster-2.jpg
-    alt: "Food Foundations workshop leaders holding an educational poster"
+    alt: Food Foundations workshop leaders holding an educational poster
     content: >
       We offer free, interactive workshops on food literacy and healthy habits
       to schools, libraries, community centers, afterschool programs, summer
       camps, youth sports programs, and other organizations serving young
       people. We’d be glad to discuss what would work for your group.
     bulletpoints:
-      - For children k-8.
+      - For children in grades K–8.
       - Workshops are educational only and do not provide medical advice.
       - Program staff must remain present during the session.
       - Please do not submit children’s full names, personal contact
         information, medical information, photos, or videos. ​
-      - If workshops are set up, they are not limited to the curriculum which is
-        mainly for virtual students, and topics can be completely custom based
-        on organization preferences, our own recommendations, etc.
+      - Our curriculum is designed mainly for virtual students. We can tailor
+        workshop topics to your group’s interests and suggest activities that
+        fit your needs.
     button:
       enable: true
       label: Request a Free Workshop!
@@ -77,7 +78,7 @@ more:
   - title: Volunteering
     background_color: "#E5F2E7"
     image: /images/example-lesson.jpeg
-    alt: "Children taking part in a hands-on food education activity"
+    alt: Children taking part in a hands-on food education activity
     content: >
       If you’d like to support our work, tell us a little about yourself using
       the form below. Whether you’re a parent using these ideas at home or
@@ -89,4 +90,3 @@ more:
       link: https://docs.google.com/forms/u/4/d/e/1FAIpQLSefmSBbHNWqA4QRWSkPmdLVldpNkIH0z4-xvWzgbOjS035XoQ/viewform?usp=publish-editor
 draft: false
 ---
-​

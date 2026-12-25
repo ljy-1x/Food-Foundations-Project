@@ -1,5 +1,6 @@
 ---
-description: "Read the terms for using the Food Foundations Project website and its educational resources."
+description: "Read the terms for using the Food Foundations Project website and
+  its educational resources."
 title: "Terms of Service"
 ---
 ## **Terms of Use**
@@ -51,14 +52,14 @@ Participation may depend on registration, parent or guardian permission, host ap
 
 When a workshop is hosted by a school, museum, community center, or other organization, that organization may remain responsible for:
 
-* Official attendance and participant rosters
-* Parent or guardian consent
-* Supervision
-* Emergency contacts and procedures
-* Allergy and health records
-* Behavior policies
-* Accessibility procedures
-* Venue and food-service rules
+- Official attendance and participant rosters
+- Parent or guardian consent
+- Supervision
+- Emergency contacts and procedures
+- Allergy and health records
+- Behavior policies
+- Accessibility procedures
+- Venue and food-service rules
 
 Food Foundations facilitators provide educational instruction. They do not provide independent childcare.
 
@@ -148,13 +149,13 @@ Copyright, attribution, trademark, and ownership notices must remain in place.
 
 Without written permission, a person may not:
 
-* Sell or commercially license Food Foundations materials
-* Claim authorship of the materials
-* Remove attribution or ownership notices
-* Use Food Foundations branding to imply an unauthorized relationship
-* Use the Food Foundations name or logo in a misleading way
-* Copy substantial material into a commercial product
-* Alter materials to make misleading medical, nutrition, or safety claims
+- Sell or commercially license Food Foundations materials
+- Claim authorship of the materials
+- Remove attribution or ownership notices
+- Use Food Foundations branding to imply an unauthorized relationship
+- Use the Food Foundations name or logo in a misleading way
+- Copy substantial material into a commercial product
+- Alter materials to make misleading medical, nutrition, or safety claims
 
 ## **Prohibited conduct**
 
@@ -170,15 +171,11 @@ Those services operate under their own terms and privacy policies. Food Foundati
 
 A link does not necessarily mean that Food Foundations endorses every statement, service, or product offered by the third party.
 
-The current website at foodfoundationsproject.org is custom coded, its source code is maintained through GitHub, and it is deployed and hosted through Vercel.
+The website at foodfoundationsproject.org is custom-coded. We maintain the source code on GitHub and use Vercel to deploy and host the site.
 
 ## **Payments, donations, and accounts**
 
-The website does not currently accept donations or payments or allow visitors to create user accounts.
-
-​
-
-​
+The website does not currently accept donations or payments. Visitors cannot create user accounts.
 
 These terms should be updated before any of those features are introduced.
 
@@ -227,6 +224,4 @@ The updated version will show a revised “Last updated” date and will apply t
 Questions about these Terms of Use may be sent to:
 
 **Food Foundations Project**\
-**Email:** thefoodfoundationsproject\@gmail.com
-
-​
+**Email:** [thefoodfoundationsproject@gmail.com](mailto:thefoodfoundationsproject@gmail.com)

@@ -15,7 +15,7 @@ cards:
     content: There are no right or wrong answers in these activities. Children can
       observe and participate in ways that feel comfortable to them.
     accent_color: "#daf2d5"
-  - name: Building Mindset for Life
+  - name: Building a Mindset for Life
     content: Regular, low-pressure exposure gives children more chances to become
       familiar with new foods and practice trying new things when they’re ready.
     accent_color: "#daf2d5"
