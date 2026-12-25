@@ -64,18 +64,11 @@
   <!-- /Banner -->
   {{ $topics := slice "Fresh food ideas" "Kid-friendly recipes" "Nutrition tips" "Family mealtime fun" }}
   <div class="home-topics">
-    <input id="pause-home-topics" type="checkbox" class="sr-only" aria-label="Pause scrolling topics" />
-    <label for="pause-home-topics" class="home-topics-control btn btn-primary btn-sm">
-      <span aria-hidden="true">Pause</span>
-      <span aria-hidden="true">Resume</span>
-    </label>
-    <div class="home-topics-track">
-      {{ range $index, $_ := (slice 0 1) }}
-        <ul class="home-topics-list" role="list" {{ if $index }}aria-hidden="true"{{ else }}aria-label="Topics"{{ end }}>
-          {{ range $topics }}<li>{{ . }}</li>{{ end }}
-        </ul>
-      {{ end }}
-    </div>
+    {{ range $duplicate := slice false true }}
+      <ul class="home-topics-list" role="list" {{ if $duplicate }}aria-hidden="true"{{ else }}aria-label="Topics"{{ end }}>
+        {{ range $topics }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    {{ end }}
   </div>
 
   <!-- Features -->

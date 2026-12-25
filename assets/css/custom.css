@@ -229,15 +229,7 @@ html {
 }
 
 .home-topics {
-  @apply bg-primary text-text-dark grid items-center gap-2 py-2 text-center text-sm font-semibold;
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.home-topics-track {
-  grid-column: 1;
-  grid-row: 1;
-  display: flex;
-  overflow: hidden;
+  @apply bg-primary text-text-dark flex overflow-hidden py-2 text-center text-sm font-semibold;
 }
 
 .home-topics-list {
@@ -257,36 +249,9 @@ html {
   }
 }
 
-.home-topics-control {
-  grid-column: 2;
-  grid-row: 1;
-  margin-inline-end: 0.5rem;
-  cursor: pointer;
-}
-
-#pause-home-topics:focus-visible + .home-topics-control {
-  outline: 2px solid var(--color-text-dark);
-  outline-offset: 2px;
-}
-
-#pause-home-topics:checked ~ .home-topics-track .home-topics-list {
-  animation-play-state: paused;
-}
-
-#pause-home-topics:not(:checked) + .home-topics-control span:last-child,
-#pause-home-topics:checked + .home-topics-control span:first-child {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  #pause-home-topics,
-  .home-topics-control,
   .home-topics-list[aria-hidden] {
     display: none;
-  }
-
-  .home-topics {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .home-topics-list {
