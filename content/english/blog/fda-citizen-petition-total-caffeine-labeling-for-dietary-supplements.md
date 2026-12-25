@@ -1,6 +1,8 @@
 ---
 meta_title: "FDA Petition for Total Caffeine Labeling on Supplements"
-description: "Read what Food Foundations Project asked the FDA to change about total caffeine disclosure on dietary supplement labels in citizen petition FDA-2026-P-8648."
+description: "Read what Food Foundations Project asked the FDA to change about
+  total caffeine disclosure on dietary supplement labels in citizen petition
+  FDA-2026-P-8648."
 title: "FDA Citizen Petition: Total Caffeine Labeling for Dietary Supplements"
 date: 2026-08-14T15:55:00.000Z
 image: "/images/Screenshot 2026-08-14 120309.png"
@@ -21,7 +23,7 @@ Some supplement labels can tell a consumer that caffeine is present without givi
 
 Under FDA's current supplement-labeling rules, a proprietary blend can state the total weight of the blend without giving an individual amount for every ingredient inside it. A consumer can see which dietary ingredients are in the product and still not know the total milligrams of caffeine in the labeled serving.
 
-Someone deciding whether or when to take a supplement may want the total caffeine amount before making that decision.
+Knowing the total caffeine amount can help someone decide whether or when to take a supplement.
 
 ##### What the petition asks FDA to change
 
