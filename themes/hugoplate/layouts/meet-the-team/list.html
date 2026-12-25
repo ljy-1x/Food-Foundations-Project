@@ -2,8 +2,8 @@
   
   <section class="section">
     <div class="container">
-      <h1 class="h2 mb-4">{{ .Title }}</h1>
-      <p class="mb-8">{{ .Description }}</p>
+      <h1 class="h2 home-text mb-4">{{ .Title }}</h1>
+      <p data-slide-right class="mb-8">{{ .Description }}</p>
       <div class="row">
         {{ $authors := sort .RegularPages "Params.weight" "asc" }}
         {{ range $authors }}
