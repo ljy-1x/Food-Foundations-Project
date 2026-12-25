@@ -4,7 +4,9 @@ description: "Tweens at Kingsbridge Heights Community Center made black bean and
 title: Making Black Bean and Vegetable Quesadillas at Kingsbridge Heights
   Community Center
 date: 2026-09-25T20:22:00.000Z
-image: ""
+image: "/images/blog/vegetable-quesadillas.jpg"
+image_alt: "Vegetable quesadillas filled with sautéed peppers, served with guacamole and salad"
+image_credit: "Illustrative photo of vegetable quesadillas by [Gerardolagunes](https://commons.wikimedia.org/wiki/File:Mexican_vegetarian_quesadillas_with_bell_peppers_inside_20261202_171801_%285%29.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)."
 categories:
   - Workshops; Kingsbridge Heights Community Center
 author: "Zev Valdina"

@@ -3,7 +3,9 @@ meta_title: "Nutrition Label Game at the P.S. 182Q Resource Fair"
 description: "Families in Jamaica, Queens, used food picture cards and Nutrition Facts labels in a kids-versus-grown-ups nutrition game at the P.S. 182Q resource fair."
 title: Kids vs. Grown-Ups at the P.S. 182Q Resource Fair
 date: 2026-09-08T20:30:00.000Z
-image: ""
+image: "/images/blog/nutrition-facts-label-campaign.jpg"
+image_alt: "Two FDA campaign performers wearing costumes with large Nutrition Facts labels"
+image_credit: "Illustrative photo from the [FDA’s Nutrition Facts Label campaign](https://www.fda.gov/food/nutrition-facts-label/social-media-toolkit-nutrition-facts-label)."
 categories:
   - Workshops; School Programs
 author: "Zev Valdina"

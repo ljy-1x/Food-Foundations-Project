@@ -3,7 +3,9 @@ meta_title: "Pineapple Ride at the Bay Ridge Open Street"
 description: "Food Foundations Project joined Pineapple Ride on the Brooklyn waterfront to learn how a neighborhood group helps care for Bensonhurst Park."
 title: A Saturday with Pineapple Ride at the Bay Ridge Open Street
 date: 2026-08-22T20:29:00.000Z
-image: ""
+image: "/images/blog/bay-ridge-pier.jpg"
+image_alt: "NYC Ferry ramp at the Bay Ridge landing at American Veterans Memorial Pier"
+image_credit: "File photo of the Bay Ridge ferry landing by [GK tramrunner RU](https://commons.wikimedia.org/wiki/File:Entrance_to_the_American_Veterans_Memorial_Pier.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized and cropped for display."
 categories:
   - Community Events; Outdoor
 author: "Zev Valdina"

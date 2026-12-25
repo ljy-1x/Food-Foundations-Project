@@ -3,7 +3,9 @@ meta_title: "FDA Caffeine Labeling Petition: Ten Public Comments"
 description: "Three October comments on the FDA caffeine labeling petition discuss how supplement labels could explain caffeine totals, serving sizes and two-scoop directions."
 title: FDA Caffeine Petition Reaches Ten Published Comments
 date: 2026-10-19T20:31:00.000Z
-image: ""
+image: "/images/blog/fda-main-entrance.jpg"
+image_alt: "Main entrance to the U.S. Food and Drug Administration’s White Oak campus"
+image_credit: "File photo by Michael J. Ermarth, [U.S. Food and Drug Administration](https://commons.wikimedia.org/wiki/File:FDA_Entrance_%2816792957331%29.jpg)."
 categories:
   - FDA Citizen Petition & Food Foundations Audits
 author: "Zev Valdina"
