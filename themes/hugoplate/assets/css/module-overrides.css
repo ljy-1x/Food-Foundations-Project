@@ -1,6 +1,6 @@
 /* table of contents */
 .table-of-content {
-  @apply overflow-hidden rounded;
+  @apply container-border overflow-hidden rounded;
 }
 
 /* share icons */
@@ -24,12 +24,12 @@
 
 /* notice */
 .notice {
-  @apply rounded-lg;
+  @apply container-border rounded-lg;
 }
 
 /* tab */
 .tab {
-  @apply border-border dark:border-darkmode-border overflow-hidden rounded-lg border;
+  @apply container-border overflow-hidden rounded-lg;
 }
 .tab-nav {
   @apply border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light pl-4;
@@ -47,7 +47,7 @@
 
 /* accordion */
 .accordion {
-  @apply border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light mb-6 overflow-hidden rounded-lg border;
+  @apply container-border bg-light dark:bg-darkmode-light mb-6 overflow-hidden rounded-lg;
 }
 .accordion-header {
   @apply text-text-dark dark:text-darkmode-text-dark;
@@ -55,7 +55,7 @@
 
 /* cookie consent */
 .cookie-box {
-  @apply !rounded-lg;
+  @apply container-border !rounded-lg;
 }
 
 /* slider */

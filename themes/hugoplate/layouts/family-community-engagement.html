@@ -24,7 +24,7 @@
                     {{ range .Params.cards }}
                         {{ $card := . }}
                         <div class="home-image h-full">
-                        <div class="h-full min-w-0 flex flex-col dark:bg-darkmode-light rounded-lg px-5 py-8 md:px-4 md:py-7 lg:px-7 lg:py-10" style="background-color: {{ .accent_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
+                        <div class="container-border h-full min-w-0 flex flex-col dark:bg-darkmode-light rounded-lg px-5 py-8 md:px-4 md:py-7 lg:px-7 lg:py-10" style="background-color: {{ .accent_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
                             {{ with .avatar }}
                                 {{ partial "image" (dict "Src" . "Alt" $card.name "Class" "mx-auto mb-4 rounded-full !w-[70px] !h-auto !max-w-[70px] img") }}
                             {{ end }}
@@ -74,7 +74,7 @@
                 <div {{ if not (modBool $i 2) }} data-slide-left {{ else }} data-slide-right {{ end }}
                     class="{{ if not (modBool $i 2) }}
                     md:order-1
-                    {{ end }} min-w-0 md:col-7 lg:col-7" style="background-color: {{ .background_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }}; padding: 1.5rem;">
+                    {{ end }} container-border min-w-0 md:col-7 lg:col-7" style="background-color: {{ .background_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }}; padding: 1.5rem;">
                     <h3 class="mb-4 mt-3 text-2xl md:text-3xl leading-tight" style="color:#302615">
                     {{ .title | markdownify }}
                     </h3>

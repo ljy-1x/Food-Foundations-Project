@@ -6,6 +6,12 @@ body {
   @apply bg-body text-base dark:bg-darkmode-body font-primary font-normal leading-relaxed text-text dark:text-darkmode-text;
 }
 
+/* A cropped image uses its frame as the visible edge of the media. */
+:where(img, iframe, video, audio, embed, object):not(:where(.media-frame *, .media-unframed, .media-unframed *, [width="1"][height="1"])),
+:where(.media-frame) {
+  @apply container-border;
+}
+
 h1,
 h2,
 h3,

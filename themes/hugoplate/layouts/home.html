@@ -165,7 +165,7 @@
             {{ range .Params.stats }}
                 {{ $stats := . }}
                 <div class="home-image h-full">
-                <div class="h-full flex flex-col dark:bg-darkmode-light rounded-lg px-3 py-5 md:px-7 md:py-10" style="background-color: {{ .accent_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
+                <div class="container-border h-full flex flex-col dark:bg-darkmode-light rounded-lg px-3 py-5 md:px-7 md:py-10" style="background-color: {{ .accent_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
                     <p class="home-text grow text-center text-base md:text-lg lg:text-xl xl:text-2xl" data-stat-counter style="color: {{ .content_color | default "#422D25" }};">
                     {{ .content | markdownify }}
                     </p>
@@ -231,7 +231,7 @@
               <div class="grid gap-6 md:grid-cols-3">
                   {{ range .Params.testimonials }}
                     <div class="home-image h-full">
-                      <div class="h-full min-w-0 flex flex-col dark:bg-darkmode-light rounded-lg px-5 py-8 md:px-4 lg:px-7 lg:py-10" style="background-color: {{ .accent_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
+                      <div class="container-border h-full min-w-0 flex flex-col dark:bg-darkmode-light rounded-lg px-5 py-8 md:px-4 lg:px-7 lg:py-10" style="background-color: {{ .accent_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
                         <div>
                           <div class="min-w-0">
                             <h3 class="break-words text-lg md:text-xl lg:text-2xl font-primary font-semibold leading-tight" style="color: {{ .name_color | default "#343a40" }};">
