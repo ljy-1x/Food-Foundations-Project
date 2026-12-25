@@ -14,7 +14,7 @@ tags:
   - Nutrition
 draft: false
 ---
-### From Filing to Early Momentum
+## From Filing to Early Momentum
 
 Earlier this month, Food Foundations’ citizen petition asking the U.S. Food and Drug Administration to require clearer total-caffeine disclosure on dietary supplements entered the federal public docket as FDA-2026-P-8648.
 
@@ -22,9 +22,9 @@ Our first post covered [the original FDA caffeine labeling petition](/blog/fda-c
 
 For a newly docketed petition, those first weeks matter. The filing was no longer simply sitting on a federal website. Researchers, professionals, consumers, and people who follow food and supplement regulation were beginning to engage with it publicly.
 
-### Regulatory Coverage Within the First Week
+## Regulatory Coverage Within the First Week
 
-##### The Daily Intake Covers the Petition
+### The Daily Intake Covers the Petition
 
 FDA posted the petition publicly on August 5, 2026. Just six days later, on August 11, The Daily Intake, Keller and Heckman LLP’s publication covering legal and regulatory developments in the food and dietary-supplement sectors, published an article devoted to the petition.&#x20;
 
@@ -32,9 +32,9 @@ That coverage placed the proposal in front of an audience specifically intereste
 
 The significance was not simply that Food Foundations had been mentioned online. A regulatory publication operated by a law firm with a major Food and Drug practice identified the petition as a development worth briefing its industry readership on less than one week after FDA docketed it. The Daily Intake describes itself as a resource for businesses and others tracking pressing issues affecting the food and dietary-supplement sectors.&#x20;
 
-### Seven Comments in the First Three Weeks
+## Seven Comments in the First Three Weeks
 
-##### Building a Public Record
+### Building a Public Record
 
 The next milestone came through the FDA docket itself. Within the first three weeks after docketing, seven public comments had been submitted on the petition.
 
@@ -44,9 +44,9 @@ That distinction matters. A petition begins as a request from its petitioners. A
 
 Those seven comments meant a lot to us. As students, we started by asking, *“How much caffeine is actually in this product?”* We turned that question into a federal labeling proposal.
 
-### Why the Early Response Matters
+## Why the Early Response Matters
 
-##### From a Student-Led Filing to a Broader Regulatory Conversation
+### From a Student-Led Filing to a Broader Regulatory Conversation
 
 None of these developments means FDA has granted the petition. The requested labeling change has not been adopted, and the petition remains pending before the agency. A news article is not an endorsement, and public comments do not determine FDA’s eventual decision.
 
@@ -56,9 +56,9 @@ In a matter of weeks, the petition moved from preparation and filing to a public
 
 For Food Foundations, that represents an expansion of what our work can look like. Our core work remains direct nutrition education with children and communities. This petition applies the same underlying goal, helping people make more informed decisions about what they consume, at the level of federal food and supplement labeling policy.
 
-### The Petition Is Still Open for Public Comment
+## The Petition Is Still Open for Public Comment
 
-##### Add Your Perspective to the FDA Record
+### Add Your Perspective to the FDA Record
 
 The public can continue submitting comments directly through Regulations.gov.
 

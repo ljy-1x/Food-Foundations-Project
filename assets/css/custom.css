@@ -192,3 +192,35 @@ html {
 .marquee-item {
   @apply inline-block px-6 py-2 uppercase tracking-[0.2em] text-sm font-semibold;
 }
+
+.blog-post-prose {
+  max-inline-size: 68ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.blog-post-prose :is(p, ul, ol) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.blog-post-prose :is(h2, h3) {
+  text-align: start;
+  text-wrap: pretty;
+}
+
+.blog-post-prose h2 {
+  margin-block: 1.8em 0.5em;
+  font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.625rem);
+  line-height: 1.25;
+}
+
+.blog-post-prose h3 {
+  margin-block: 1.5em 0.45em;
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem);
+  line-height: 1.35;
+}
+
+.blog-post-prose > :first-child {
+  margin-block-start: 0;
+}
