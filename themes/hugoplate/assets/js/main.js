@@ -122,47 +122,37 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const homeRevealItems = document.querySelectorAll(
-    ".home-image, .home-text, [data-slide-left], [data-slide-right]"
-  );
+  const revealSelector = ".home-image, .home-text, [data-slide-left], [data-slide-right]";
+  const homeRevealItems = document.querySelectorAll(revealSelector);
 
-  if (homeRevealItems.length) {
-    if (!reducedMotion.matches) document.documentElement.classList.add("reveal-enabled");
-    reducedMotion.addEventListener("change", (event) => {
-      document.documentElement.classList.toggle("reveal-enabled", !event.matches);
-    });
+  if (homeRevealItems.length && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("reveal-enabled");
 
     const revealItem = (item) => {
       if (item.classList.contains("visible")) return;
       const section = item.closest("section");
       if (section) {
-        const sectionItems = Array.from(
-          section.querySelectorAll(
-            ".home-image, .home-text, [data-slide-left], [data-slide-right]"
-          )
-        );
+        const sectionItems = Array.from(section.querySelectorAll(revealSelector));
         const order = sectionItems.indexOf(item);
         item.style.setProperty("--home-delay", `${order * 60}ms`);
       }
       item.classList.add("visible");
     };
 
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              revealItem(entry.target);
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.01, rootMargin: mobileViewport.matches ? "0px 0px 10% 0px" : "0px 0px -16% 0px" }
-      );
-      homeRevealItems.forEach((item) => observer.observe(item));
-    } else {
-      homeRevealItems.forEach(revealItem);
-    }
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          revealItem(entry.target);
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0, rootMargin: mobileViewport.matches ? "0px 0px 10% 0px" : "0px 0px -5% 0px" }
+    );
+
+    homeRevealItems.forEach((item) => {
+      if (!item.closest(".week-row")) observer.observe(item);
+    });
   }
 
   const parallaxItems = document.querySelectorAll("[data-parallax]");

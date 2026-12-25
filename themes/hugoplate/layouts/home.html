@@ -5,13 +5,13 @@
       <div class="container">
         <div class="row justify-center">
           <div class="lg:col-9 md:col-9 mb-8 text-center">
-            <h1 class="mb-4 text-3xl md:text-4xl lg:text-5xl xl:text-h1">
+            <h1 class="home-title mb-4 text-3xl md:text-4xl lg:text-5xl xl:text-h1">
               {{ .title | markdownify }}
             </h1>
-            <p class="mb-8 text-base md:text-lg lg:text-xl">
+            <p class="home-text mb-8 text-base md:text-lg lg:text-xl">
               {{ .content | markdownify }}
             </p>
-            <div class="flex flex-wrap justify-center gap-3">
+            <div class="home-text flex flex-wrap justify-center gap-3">
               <a class="btn btn-primary home-button" href="{{ relref $ "/curriculum" }}">Explore the curriculum</a>
               {{ with .button }}
                 {{ if .enable }}
@@ -27,7 +27,7 @@
               {{ end }}
             </div>
           </div>
-          <div class="col-12">
+          <div class="home-text col-12">
             {{ $videoURL := "https://player.mux.com/PQcvcP68rdHw2JvPWalPj02UPXStujSYMx9zqYmO74iA?metadata-video-title=Food+Foundations+Project+%40+BxCM&video-title=Food+Foundations+Project+%40+BxCM&thumbnail-time=60" }}
             {{ $poster := resources.Get "images/IMG_7410.png" }}
             {{ $small := $poster.Fill "480x270 webp q76" }}
@@ -40,8 +40,8 @@
                   srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
                   sizes="(min-width: 1280px) 960px, (min-width: 768px) 75vw, 100vw"
                   width="960" height="540" alt="" />
-                <span class="btn btn-primary absolute right-3 bottom-3 left-3 sm:right-auto">
-                  Play the workshop video
+                <span class="absolute inset-x-3 bottom-3 flex justify-center">
+                  <span class="btn btn-primary">Play the workshop video</span>
                 </span>
               </a>
               <template>
