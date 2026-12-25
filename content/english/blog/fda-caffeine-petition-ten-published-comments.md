@@ -1,9 +1,7 @@
 ---
+meta_title: "FDA Caffeine Labeling Petition: Ten Public Comments"
+description: "Three October comments on the FDA caffeine labeling petition discuss how supplement labels could explain caffeine totals, serving sizes and two-scoop directions."
 title: FDA Caffeine Petition Reaches Ten Published Comments
-meta_title: "Ten Public Comments on the Food Foundations Caffeine Petition"
-description: "Three October comments on the caffeine petition address serving
-  sizes, two-scoop directions and what a number on a supplement label means to a
-  reader."
 date: 2026-10-19T20:31:00.000Z
 image: ""
 categories:
@@ -13,7 +11,7 @@ tags:
   - Nutrition
 draft: false
 ---
-On October 19, 2026, the FDA posted the tenth public comment on Food Foundations’ petition about caffeine labeling for dietary supplements. It came from [The Weston Firm](https://www.regulations.gov/comment/FDA-2026-P-8648-0040). Two comments posted on October 7 had looked at the same issue from a reader’s perspective. All three start with a question someone might ask when picking up a supplement. How much caffeine would I get if I followed the directions on this package?
+On October 19, 2026, the FDA posted the tenth public comment on Food Foundations’ [petition about caffeine labeling for dietary supplements]({{< relref "fda-citizen-petition-total-caffeine-labeling-for-dietary-supplements.md" >}}). It came from [The Weston Firm](https://www.regulations.gov/comment/FDA-2026-P-8648-0040). Two comments posted on October 7 had looked at the same issue from a reader’s perspective. All three start with a question someone might ask when picking up a supplement. How much caffeine would I get if I followed the directions on this package?
 
 ## One scoop, two scoops or the whole container
 
@@ -29,6 +27,6 @@ The firm pointed to another part of the package that can change what a reader ne
 
 ## What changed in October
 
-Our [August update](https://www.foodfoundationsproject.org/blog/fda-caffeine-petition-gains-early-momentum-7-comments-and-regulatory-coverage-in-three-weeks/) covered the first seven public comments. The FDA received Wong’s and Paasche-Orlow’s comments on September 30 and posted both on October 7. It received the law firm’s comment on October 9 and posted it on October 19, bringing the published count to ten. By November 20, the FDA had received 12 comments and posted 10, since it can take time for a comment to appear on the public docket.
+Our [August update]({{< relref "fda-caffeine-petition-gains-early-momentum-7-comments-and-regulatory-coverage-in-three-weeks.md" >}}) covered the first seven public comments. The FDA received Wong’s and Paasche-Orlow’s comments on September 30 and posted both on October 7. It received the law firm’s comment on October 9 and posted it on October 19, bringing the published count to ten. By November 20, the FDA had received 12 comments and posted 10, since it can take time for a comment to appear on the public docket.
 
 Families and partners can read the original request, the supporting material and each public comment in [docket FDA-2026-P-8648](https://www.regulations.gov/docket/FDA-2026-P-8648). The petition remains open. The October additions record what three commenters want the FDA to consider as it reviews the request.

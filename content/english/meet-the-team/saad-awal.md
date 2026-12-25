@@ -1,8 +1,9 @@
 ---
+meta_title: "Saad Awal | Food Foundations Project Chief Instructor"
+description: "Meet Saad Awal, chief instructor at Food Foundations Project, and learn what inspired him to help children develop healthy eating habits."
 title: Saad Awal
 position: Chief Instructor
 image: "/images/saad.png"
-description: this is meta description
 weight: 3
 ---
 

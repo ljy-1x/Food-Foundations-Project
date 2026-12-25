@@ -1,10 +1,8 @@
 ---
+meta_title: "FDA Caffeine Labeling Petition: Seven Public Comments"
+description: "Food Foundations Project’s FDA petition on caffeine disclosure in supplements received seven public comments and regulatory coverage in its first three weeks."
 title: "FDA Caffeine Petition Gains Early Momentum: 7 Comments and Regulatory
   Coverage in Three Weeks"
-meta_title: "FDA Caffeine Petition Update: 7 Comments in 3 Weeks"
-description: "Food Foundations’ FDA caffeine-labeling petition gained early
-  momentum with regulatory-industry coverage and seven public comments within
-  its first three weeks."
 date: 2026-08-29T02:51:00.000Z
 image: "/images/c5767bb9-944e-4b89-97f3-68f8c0b8b665.png"
 categories:
@@ -18,7 +16,7 @@ draft: false
 
 Earlier this month, Food Foundations’ citizen petition asking the U.S. Food and Drug Administration to require clearer total-caffeine disclosure on dietary supplements entered the federal public docket as FDA-2026-P-8648.
 
-Our first post covered the petition itself: why total caffeine can be difficult to identify on some supplement labels, what we asked FDA to change, and how the filing was developed. Since then, the story has moved forward. Within the petition’s first three weeks on the public docket, it received seven public comments, while also attracting attention from an established food and dietary-supplement regulatory publication.
+Our first post covered [the original FDA caffeine labeling petition]({{< relref "fda-citizen-petition-total-caffeine-labeling-for-dietary-supplements.md" >}}): why total caffeine can be difficult to identify on some supplement labels, what we asked FDA to change, and how the filing was developed. Since then, the story has moved forward. Within the petition’s first three weeks on the public docket, it received seven public comments, while also attracting attention from an established food and dietary-supplement regulatory publication.
 
 For a newly docketed petition, those first weeks matter. The filing was no longer simply sitting on a federal website. Researchers, professionals, consumers, and people who follow food and supplement regulation were beginning to engage with it publicly.
 

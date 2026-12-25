@@ -71,14 +71,10 @@ enable = false
 expire_days = 7
 content = "<span class='text-center block'>♥️ Loving Hugoplate? <a class='underline' href='https://github.com/zeon-studio/hugoplate' target='_blank' rel='noopener'>Please ⭐️ on Github</a></span>"
 
-# seo meta data for OpenGraph / Twitter Card
-# seo module: https://github.com/gethugothemes/hugo-modules/tree/master/seo-tools/basic-seo
+# Search and social sharing defaults
 [metadata]
-keywords = ["food literacy", "nutrition education for kids", "food exploration activities", "family nutrition habits", "healthy eating for children", "school workshops"]
-description = "Food Foundations Project helps children and families build food literacy through hands-on lessons, food exploration activities, and practical nutrition education."
-author = "Food Foundations Project"
-twitter = "foodfoundationsproject"
-image = "/images/lunch.jpg"
+description = "Food Foundations Project offers hands-on nutrition education and food literacy workshops for K–8 students and families across New York City."
+image = "images/lunch.jpg"
 
 
 # site verifications

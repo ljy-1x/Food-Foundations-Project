@@ -1,0 +1,74 @@
+{{- $is404 := eq .Kind "404" -}}
+{{- $isBlog := and .IsPage (eq .Section "blog") -}}
+{{- $title := .Params.meta_title | default (printf "%s | %s" .Title site.Title) -}}
+{{- $description := .Params.meta_description | default .Description -}}
+{{- if .IsHome -}}
+  {{- $title = .Params.meta_title | default site.Title -}}
+{{- else if $is404 -}}
+  {{- $title = printf "Page not found | %s" site.Title -}}
+{{- end -}}
+{{- if and (eq .Kind "section") (eq .Section "blog") -}}
+  {{- $pager := .Paginate .RegularPages -}}
+  {{- if gt $pager.PageNumber 1 -}}
+    {{- $title = printf "%s – Page %d" $title $pager.PageNumber -}}
+    {{- $description = printf "Page %d of the Food Foundations Project blog. Browse reports from NYC nutrition workshops and community events." $pager.PageNumber -}}
+  {{- end -}}
+{{- end -}}
+<title>{{ $title }}</title>
+{{ if or $is404 (.Param "noindex") (not hugo.IsProduction) }}
+  <meta name="robots" content="noindex" />
+{{ end }}
+{{ if not $is404 }}
+  {{- $canonical := .Permalink -}}
+  {{- if and (eq .Kind "section") (eq .Section "blog") -}}
+    {{- if gt .Paginator.PageNumber 1 -}}
+      {{- $canonical = .Paginator.URL | absURL -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $canonical = .Params.canonical | default $canonical | absURL -}}
+  {{- $description = $description | default (.Summary | truncate 160) | default site.Params.metadata.description | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $locale := site.Language.Locale | default "en-US" | replaceRE `-` `_` -}}
+  {{- $imagePath := .Params.image -}}
+  {{- with .Params.images -}}
+    {{- $imagePath = index . 0 -}}
+  {{- end -}}
+  {{- $imagePath = .Params.meta_image | default $imagePath -}}
+  {{- $imageURL := "" -}}
+  {{- $pageImage := false -}}
+  {{- with $imagePath -}}
+    {{- with partial "essentials/seo-image.html" (dict "page" $ "path" .) -}}
+      {{- $imageURL = . -}}
+      {{- $pageImage = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $imageURL -}}
+    {{- $imageURL = partialCached "essentials/seo-image.html" (dict "page" . "path" site.Params.metadata.image) site.Language.Lang -}}
+  {{- end }}
+  <link rel="canonical" href="{{ $canonical }}" />
+  {{ if .IsTranslated }}
+    {{ range .AllTranslations }}
+      <link rel="alternate" hreflang="{{ .Language.Locale | default .Lang }}" href="{{ .Permalink }}" />
+    {{ end }}
+  {{ end }}
+  <meta name="description" content="{{ $description }}" />
+  <meta property="og:title" content="{{ $title }}" />
+  <meta property="og:description" content="{{ $description }}" />
+  <meta property="og:url" content="{{ $canonical }}" />
+  <meta property="og:site_name" content="{{ site.Title }}" />
+  <meta property="og:locale" content="{{ $locale }}" />
+  <meta property="og:type" content="{{ cond $isBlog "article" "website" }}" />
+  <meta name="twitter:card" content="{{ cond (ne $imageURL "") "summary_large_image" "summary" }}" />
+  <meta name="twitter:title" content="{{ $title }}" />
+  <meta name="twitter:description" content="{{ $description }}" />
+  {{ with $imageURL }}
+    <meta property="og:image" content="{{ . }}" />
+    <meta name="twitter:image" content="{{ . }}" />
+  {{ end }}
+  {{ if $isBlog }}
+    {{ if not .PublishDate.IsZero }}<meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}" />{{ end }}
+    {{ if .Lastmod.After .PublishDate }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />{{ end }}
+  {{ end }}
+  {{ if not (.Param "noindex") }}
+    {{ partial "essentials/structured-data.html" (dict "page" . "canonical" $canonical "description" $description "articleImage" (cond $pageImage $imageURL "")) }}
+  {{ end }}
+{{ end }}

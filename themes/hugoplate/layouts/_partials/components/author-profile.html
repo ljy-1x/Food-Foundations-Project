@@ -1,0 +1,10 @@
+{{- $profile := false -}}
+{{- with .Params.author -}}
+  {{- $author := . -}}
+  {{- with site.GetPage "/meet-the-team" -}}
+    {{- with where .RegularPages "Title" $author -}}
+      {{- $profile = index . 0 -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $profile -}}

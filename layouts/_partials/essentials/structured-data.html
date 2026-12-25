@@ -1,0 +1,46 @@
+{{- $page := .page -}}
+{{- $home := site.Home.Permalink -}}
+{{- $organization := dict "@type" "Organization" "@id" (printf "%s#organization" $home) "name" site.Title "url" $home -}}
+{{- $data := dict -}}
+{{- if $page.IsHome -}}
+  {{- with resources.Get site.Params.logo -}}
+    {{- $organization = merge $organization (dict "logo" .Permalink) -}}
+  {{- end -}}
+  {{- $profiles := slice -}}
+  {{- range hugo.Data.social.main -}}
+    {{- $profiles = $profiles | append .link -}}
+  {{- end -}}
+  {{- $organization = merge $organization (dict "description" .description "sameAs" $profiles) -}}
+  {{- $website := dict "@type" "WebSite" "@id" (printf "%s#website" $home) "name" site.Title "url" $home "publisher" (dict "@id" (index $organization "@id")) -}}
+  {{- $data = dict "@graph" (slice $organization $website) -}}
+{{- else if and $page.IsPage (eq $page.Section "blog") -}}
+  {{- $data = dict "@type" "BlogPosting" "url" .canonical "mainEntityOfPage" .canonical "headline" $page.Title "description" .description "publisher" $organization -}}
+  {{- with $page.Params.author -}}
+    {{- $author := dict "@type" "Person" "name" . -}}
+    {{- with partial "components/author-profile.html" $page -}}
+      {{- $author = merge $author (dict "url" .Permalink) -}}
+    {{- end -}}
+    {{- $data = merge $data (dict "author" $author) -}}
+  {{- end -}}
+  {{- if not $page.PublishDate.IsZero -}}
+    {{- $data = merge $data (dict "datePublished" ($page.PublishDate.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- if $page.Lastmod.After $page.PublishDate -}}
+    {{- $data = merge $data (dict "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- with .articleImage -}}
+    {{- $data = merge $data (dict "image" (slice .)) -}}
+  {{- end -}}
+{{- else if and $page.IsPage (eq $page.Section "meet-the-team") -}}
+  {{- $person := dict "@type" "Person" "name" $page.Title "url" .canonical "worksFor" $organization -}}
+  {{- with $page.Params.position -}}
+    {{- $person = merge $person (dict "jobTitle" .) -}}
+  {{- end -}}
+  {{- with .articleImage -}}
+    {{- $person = merge $person (dict "image" .) -}}
+  {{- end -}}
+  {{- $data = dict "@type" "ProfilePage" "url" .canonical "mainEntity" $person -}}
+{{- end -}}
+{{- with $data }}
+  <script type="application/ld+json">{{ merge (dict "@context" "https://schema.org") . | jsonify | safeJS }}</script>
+{{- end -}}

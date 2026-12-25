@@ -1,15 +1,7 @@
 ---
-title: "Bronx Children's Museum #1"
-meta_title: "Food Group Activities at the Bronx Children's Museum | Food Literacy Workshop"
-description: "See how a hands-on food group activity at the Bronx Children’s
-  Museum helped children and caregivers explore nutrition through conversation,
-  sorting, and meal-building."
-keywords:
-  - food literacy workshop
-  - kids nutrition activities
-  - food groups for children
-  - family nutrition education
-  - museum food education
+meta_title: "Food Groups Workshop at the Bronx Children’s Museum"
+description: "Children and caregivers at the Bronx Children’s Museum sorted model foods, explored mixed dishes and built meals at a hands-on nutrition workshop."
+title: "Food Groups Workshop at the Bronx Children’s Museum"
 date: 2026-07-18T20:00:00.000Z
 image: "/images/IMG_7410.png"
 categories:
@@ -19,8 +11,6 @@ tags:
   - Workshop
 draft: false
 ---
-### Bronx Children’s Museum: Workshop #1
-
 On July 18, 2026, Food Foundations joined the Bronx Children’s Museum for a nutrition workshop connected to the museum’s food-themed programming. Children and caregivers used plastic food models to sort foods, examine mixed dishes, and put together meals or snacks. The group also discussed why the foods available to a family depend on more than nutrition knowledge or personal preference.
 
 ##### Sorting food into groups

@@ -1,12 +1,7 @@
 ---
+meta_title: "Request a Free NYC Nutrition Workshop | Food Foundations Project"
+description: "Contact Food Foundations Project to request a free K–8 nutrition workshop in New York City, volunteer or discuss a school or community partnership."
 title: "Contact"
-meta_title: "Contact Food Foundations Project | Workshops, Volunteering & Partnerships"
-description: "Reach out to Food Foundations Project to request a free workshop, ask about nutrition education programs, or explore volunteer and partnership opportunities."
-keywords:
-  - food literacy workshops
-  - nutrition education partnerships
-  - volunteer for food education
-  - school workshop contact
 layout: "contact"
 draft: false
 ---

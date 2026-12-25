@@ -10,30 +10,22 @@
       {{ .Title }}
     </a>
   </p>
-  {{ $categories:= .Params.categories }}
+  {{ $categories:= .GetTerms "categories" }}
   {{ if $categories }}
     <ul class="mb-4">
-      <li class="mr-4 inline-block">
-        <a href="{{ `authors/` | relLangURL }}{{ .Params.Author | urlize }}/">
-          <i class="fa-regular fa-circle-user mr-2"></i>{{ .Params.author }}
-        </a>
-      </li>
+      {{ if .Params.author }}
+        <li class="mr-4 inline-block">{{ partial "components/blog-author.html" . }}</li>
+      {{ end }}
       <li class="mr-4 inline-block">
         <i class="fa-regular fa-folder mr-1"></i>
-        {{ range $i,$p:= $categories }}
-          <a
-            href="{{ `categories/` | relLangURL }}{{ . | urlize | lower }}/"
-            class="ms-1"
-            >{{ . | humanize }}{{ if ne $i (sub (len $categories) 1) }}
-              {{ "," }}
-            {{ end }}
-          </a>
+        {{ range $index, $category := $categories }}
+          {{ if $index }}, {{ end }}<a href="{{ $category.RelPermalink }}">{{ $category.LinkTitle }}</a>
         {{ end }}
       </li>
     </ul>
   {{ end }}
-  <p class="mb-6">{{ .Summary | plainify }}</p>
-  <a class="btn btn-outline-primary btn-sm" href="{{ .RelPermalink }}">
+  <p class="mb-6">{{ .Description | default .Summary | plainify }}</p>
+  <a class="btn btn-outline-primary btn-sm" href="{{ .RelPermalink }}" aria-label="Read more about {{ .Title }}">
     {{ T "read_more" | default "Read More" }}
   </a>
 </div>

@@ -1,7 +1,8 @@
 ---
+description: "Read the terms for using the Food Foundations Project website and its educational resources."
 title: "Terms of Service"
 ---
-# **Terms of Use**
+## **Terms of Use**
 
 **Effective date:** July 21, 2026\
 **Last updated:** July 21, 2026

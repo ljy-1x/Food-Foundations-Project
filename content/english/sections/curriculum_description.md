@@ -1,6 +1,6 @@
 ---
 enable: true
-title: "Growing Healthy Relationships with Food"
+title: "K–8 Food Literacy Curriculum"
 image: "/images/healthyfood.png"
 
 build:

@@ -1,11 +1,6 @@
 ---
+meta_title: "Sensory Food Exploration Activities for Kids"
+description: "See how children explore unfamiliar foods by noticing textures, scents and flavors at their own pace during Food Foundations Project’s nutrition lessons."
 title: "Food Exploration"
 layout: "food-exploration"
-meta_title: "Food Exploration Activities for Kids | Sensory Learning & Nutrition"
-description: "See how Food Foundations Project helps children explore unfamiliar foods through sensory activities that build confidence, curiosity, and food literacy without pressure."
-keywords:
-  - food exploration for kids
-  - sensory food activities
-  - nutrition exploration for children
-  - positive food experiences
 ---

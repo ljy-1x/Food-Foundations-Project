@@ -1,6 +1,7 @@
 ######################## default configuration ####################
 # The base URL of your site (required). This will be prepended to all relative URLs.
-baseURL = "/"
+baseURL = "https://www.foodfoundationsproject.org/"
+enableRobotsTXT = true
 # Title of your website (required).
 title = "Food Foundations Project"
 # Your theme name
@@ -18,13 +19,19 @@ defaultContentLanguage = "en"
 # defaultContentLanguageInSubdir need to be true if you want to use the language code as a subdirectory and language specific 404 page
 defaultContentLanguageInSubdir = false
 
+# Archives remain available to readers through the blog's categories and tags.
+[[cascade]]
+[cascade.params]
+noindex = true
+[cascade.sitemap]
+disable = true
+[cascade.target]
+kind = "{taxonomy,term}"
+
 ########################### Services #############################
 [services]
 [services.googleAnalytics]
 ID = "G-MEASUREMENT_ID" # see https://gohugo.io/templates/internal/#configure-google-analytics
-
-[services.disqus]
-shortname = "themefisher-template" # we use disqus to show comments in blog posts . To install disqus please follow this tutorial https://portfolio.peter-baumgartner.net/2017/09/10/how-to-install-disqus-on-hugo/
 
 ########################## Permalinks ############################
 [permalinks.page]

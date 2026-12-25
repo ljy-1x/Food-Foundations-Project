@@ -1,4 +1,5 @@
 ---
+description: "Read how Food Foundations Project handles information from its website, forms and program registration, and how to contact the team about privacy."
 title: "Privacy Policy"
 ---
 **Effective date:** July 21, 2026\
@@ -289,7 +290,7 @@ Questions and privacy requests may be sent to:
 &#x20;**Email:** <thefoodfoundationsproject@gmail.com>\
  
 
-# **Terms of Use**
+## **Terms of Use**
 
 **Effective date:** July 21, 2026\
 **Last updated:** July 21, 2026

@@ -1,8 +1,9 @@
 ---
+meta_title: "Ahnaf Bhuiyan | Food Foundations Project Co-Founder"
+description: "Meet Ahnaf Bhuiyan, co-founder of Food Foundations Project. He teaches nutrition sessions and coordinates recruitment, scheduling and volunteer training."
 title: Ahnaf Bhuiyan
 position: Co-Founder
 image: "/images/ahnaf1.png"
-description: this is meta description
 weight: 2
 social:
   - name: instagram

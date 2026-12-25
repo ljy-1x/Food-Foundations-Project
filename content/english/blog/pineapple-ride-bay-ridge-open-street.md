@@ -1,9 +1,7 @@
 ---
+meta_title: "Pineapple Ride at the Bay Ridge Open Street"
+description: "Food Foundations Project joined Pineapple Ride on the Brooklyn waterfront to learn how a neighborhood group helps care for Bensonhurst Park."
 title: A Saturday with Pineapple Ride at the Bay Ridge Open Street
-meta_title: "Food Foundations at the Bay Ridge Open Street"
-description: "At the Bay Ridge ferry landing, Pineapple Ride shared what it
-  takes to care for a neighborhood park and help people find a community group
-  at an outdoor event."
 date: 2026-08-22T20:29:00.000Z
 image: ""
 categories:
@@ -17,7 +15,7 @@ On August 22, 2026, Food Foundations joined Pineapple Ride at the Saturday Open 
 
 ## From Bensonhurst Park to Bay Ridge
 
-Earlier that month, we had joined Pineapple Ride at Bensonhurst Park, where we used food and drink examples for a walk-up nutrition activity. On August 22, we headed to a different spot along the waterfront. The Open Street was at 1 Bay Ridge Avenue, where people get off the ferry or walk in from the greenway. It was the first of six Saturdays the organizers had planned for that location.
+Earlier that month, we had joined Pineapple Ride [at Bensonhurst Park]({{< relref "pineapple-ride-nutrition-activity-at-bensonhurst-park.md" >}}), where we used food and drink examples for a walk-up nutrition activity. On August 22, we headed to a different spot along the waterfront. The Open Street was at 1 Bay Ridge Avenue, where people get off the ferry or walk in from the greenway. It was the first of six Saturdays the organizers had planned for that location.
 
 ## A conversation about caring for a park
 

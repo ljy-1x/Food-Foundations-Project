@@ -1,18 +1,12 @@
 ---
+meta_title: "NYC Nutrition Education for Kids | Food Foundations Project"
+description: "Food Foundations Project runs free nutrition workshops for NYC children and families. Explore hands-on K–8 lessons on food groups, tasting and food labels."
 # Banner
 banner:
-  title: Nourishing Young Minds
+  title: Nutrition Education for NYC Kids
   content: We help NYC K–8 students understand nutrition and explore food through
     clear lessons and hands-on activities.
   image: /images/lunch.jpg
-meta_title: "Food Foundations Project | NYC Kids Nutrition Education & Food Literacy"
-description: "Learn how Food Foundations Project helps children build food literacy, explore new foods with confidence, and develop healthy habits through hands-on lessons, family activities, and free workshops."
-keywords:
-  - food literacy for kids
-  - nutrition education
-  - food exploration activities
-  - healthy habits for children
-  - family nutrition resources
 
 # Features
 features:

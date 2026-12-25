@@ -1,13 +1,8 @@
 ---
-title: "Resources"
+meta_title: "Food and Nutrition Activities for Kids and Families"
+description: "Find food literacy activities to try at home or in class, including a food critic worksheet, a farmers market scavenger hunt and Food Hero choice boards."
+title: "Food and Nutrition Resources for Families"
 layout: "resources"
-meta_title: "Family Nutrition Resources & Food Activities | Food Foundations Project"
-description: "Explore practical food activities, nutrition resources, and classroom-ready tools for families and educators supporting children’s food literacy."
-keywords:
-  - family nutrition resources
-  - kids food activities
-  - food education tools
-  - nutrition activities for families
 resources:
   - name: USDA Kids Food Critic Activity
     button:

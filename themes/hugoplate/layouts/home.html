@@ -5,13 +5,13 @@
       <div class="container">
         <div class="home-text row justify-center">
           <div class="lg:col-9 md:col-9 mb-8 text-center">
-            <h1 class="mb-4 text-3xl md:text-4xl lg:whitespace-nowrap lg:text-5xl xl:text-h1" data-typing-effect>
+            <h1 class="mb-4 text-3xl md:text-4xl lg:text-5xl xl:text-h1" data-typing-effect>
               {{ .title | markdownify }}
             </h1>
             <p class="mb-8 text-base md:text-lg lg:text-xl">
               {{ .content | markdownify }}
             </p>
-            <button type="button" data-scroll-bottom class="btn btn-primary home-button">Learn More</button>
+            <a class="btn btn-primary home-button" href="{{ relref $ "/curriculum" }}">Explore the curriculum</a>
             {{ with .button }}
               {{ if .enable }}
                 <a
@@ -29,6 +29,7 @@
             {{/* image modules comes from https://github.com/gethugothemes/hugo-modules/tree/master/images */}}
             <iframe
               class="mx-auto block rounded-lg"
+              title="Food Foundations Project workshop at the Bronx Children’s Museum"
               src="https://player.mux.com/PQcvcP68rdHw2JvPWalPj02UPXStujSYMx9zqYmO74iA?metadata-video-title=Food+Foundations+Project+%40+BxCM&video-title=Food+Foundations+Project+%40+BxCM&thumbnail-time=60"
               style="width: 75%; aspect-ratio: 16/9;"
               allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"

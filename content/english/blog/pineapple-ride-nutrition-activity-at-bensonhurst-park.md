@@ -1,15 +1,7 @@
 ---
+meta_title: "Family Nutrition Activity at Bensonhurst Park"
+description: "At a Pineapple Ride event in Brooklyn, families stopped by for a quick activity on food groups, hydration and how to put together a snack."
 title: "Pineapple Ride: Nutrition Activity at Bensonhurst Park"
-meta_title: "Community Nutrition Activity at Bensonhurst Park | Food Literacy for Families"
-description: "Explore how Food Foundations adapted a short nutrition activity
-  for a public event so families could learn about food groups, hydration, and
-  snack-building in minutes."
-keywords:
-  - community nutrition activity
-  - family food literacy
-  - food groups for kids
-  - outdoor nutrition education
-  - public event learning
 date: 2026-08-01T15:00:00.000Z
 image: "/images/IMG_7481.jpeg"
 categories:
@@ -19,8 +11,6 @@ tags:
   - Workshop
 draft: false
 ---
-### Pineapple Ride: Nutrition Activity at Bensonhurst Park
-
 Food Foundations joined the Pineapple Ride community event at Bensonhurst Park for a short nutrition activity designed for families and people passing through the event. Instead of asking participants to join a scheduled lesson, we set up a table where they could stop for a few minutes and work through one or more activities.
 
 The table included printed activity cards, placemats, food and drink examples, and a Food Foundations flyer. No food was served. The activities focused on general food and nutrition literacy rather than personal dietary or medical advice.

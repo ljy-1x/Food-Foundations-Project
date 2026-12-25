@@ -35,6 +35,11 @@ weight = 6
 # footer menu
 
 [[footer]]
+name = "About"
+pageRef = "/about"
+weight = 1
+
+[[footer]]
 name = "TOS"
 url = "/tos"
 weight = 2

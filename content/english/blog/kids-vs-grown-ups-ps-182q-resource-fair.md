@@ -1,8 +1,7 @@
 ---
+meta_title: "Nutrition Label Game at the P.S. 182Q Resource Fair"
+description: "Families in Jamaica, Queens, used food picture cards and Nutrition Facts labels in a kids-versus-grown-ups nutrition game at the P.S. 182Q resource fair."
 title: Kids vs. Grown-Ups at the P.S. 182Q Resource Fair
-meta_title: "P.S. 182Q Back-to-School Nutrition Challenge"
-description: "Food picture cards, a snack challenge and a two-serving label gave
-  families in Jamaica, Queens, different ways into a conversation about food."
 date: 2026-09-08T20:30:00.000Z
 image: ""
 categories:

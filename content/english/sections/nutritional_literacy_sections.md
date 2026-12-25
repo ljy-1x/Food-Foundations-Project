@@ -1,6 +1,6 @@
 ---
 enable: true
-title: "How we Teach Nutritional Literacy"
+title: "Nutrition Literacy for Kids"
 
 build:
   render: never

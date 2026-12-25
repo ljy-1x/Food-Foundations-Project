@@ -1,6 +1,6 @@
 ---
 enable: true
-title: "Exploring Flavors, Building Confidence"
+title: "Sensory Food Exploration for Kids"
 
 build:
   render: never

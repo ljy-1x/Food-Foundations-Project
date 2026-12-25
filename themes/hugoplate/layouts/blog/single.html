@@ -13,31 +13,20 @@
             {{ .Title }}
           </h1>
           <ul class="mb-4">
-            <li class="mr-4 inline-block">
-              <a
-                href="{{ `authors/` | relLangURL }}{{ .Params.Author | urlize }}/">
-                <i class="fa-regular fa-circle-user mr-2"></i
-                >{{ .Params.author }}
-              </a>
-            </li>
-            {{ $categories:= .Params.categories }}
-            {{ if $categories }}
+            {{ if .Params.author }}
+              <li class="mr-4 inline-block">{{ partial "components/blog-author.html" . }}</li>
+            {{ end }}
+            {{ with .GetTerms "categories" }}
               <li class="mr-4 inline-block">
-                <i class="fa-regular fa-folder mr-2"></i>
-                {{ range $i,$p:= $categories }}
-                  <a
-                    href="{{ `categories/` | relLangURL }}{{ . | urlize | lower }}/"
-                    class=""
-                    >{{ . | humanize }}{{ if ne $i (sub (len $categories) 1) }}
-                      {{ "," }}
-                    {{ end }}
-                  </a>
+                <i class="fa-regular fa-folder mr-2" aria-hidden="true"></i>
+                {{ range $index, $category := . }}
+                  {{ if $index }}, {{ end }}<a href="{{ $category.RelPermalink }}">{{ $category.LinkTitle }}</a>
                 {{ end }}
               </li>
             {{ end }}
             <li class="mr-4 inline-block">
               <i class="fa-regular fa-clock mr-2"></i>
-              {{ time.Format ":date_long" .PublishDate }}
+              <time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format ":date_long" .PublishDate }}</time>
             </li>
           </ul>
           <div class="content mb-10">
@@ -45,17 +34,16 @@
             {{ .Content }}
           </div>
           <div class="row items-start justify-between">
-            {{ $tags:= .Params.tags }}
-            {{ if $tags }}
+            {{ with .GetTerms "tags" }}
               <div class="lg:col-6 mb-10 flex items-center lg:mb-0">
                 <h5 class="mr-3">{{ T "tags" | default "Tags" }} :</h5>
                 <ul>
-                  {{ range $i,$p:= $tags }}
+                  {{ range . }}
                     <li class="inline-block">
                       <a
                         class="bg-light hover:bg-primary dark:bg-darkmode-light dark:hover:bg-darkmode-primary dark:hover:text-text-dark m-1 block rounded px-3 py-1 hover:text-white"
-                        href="{{ `tags/` | relLangURL }}{{ . | urlize | lower }}/">
-                        {{ . | humanize }}
+                        href="{{ .RelPermalink }}">
+                        {{ .LinkTitle }}
                       </a>
                     </li>
                   {{ end }}

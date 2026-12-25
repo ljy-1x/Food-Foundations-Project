@@ -1,6 +1,6 @@
 ---
 enable: true
-title: "Growing Together"
+title: "Family and Community Food Literacy"
 
 build:
   render: never

@@ -1,0 +1,4 @@
+User-agent: *
+{{ if hugo.IsProduction -}}
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{ end -}}

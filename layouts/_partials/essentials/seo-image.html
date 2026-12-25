@@ -1,0 +1,18 @@
+{{- $url := "" -}}
+{{- $path := strings.TrimPrefix "/" .path -}}
+{{- if findRE `^https?://` .path -}}
+  {{- $url = .path -}}
+{{- else if fileExists (path.Join "static" $path) -}}
+  {{- $url = $path | absURL -}}
+{{- else -}}
+  {{- with or (.page.Resources.Get $path) (resources.Get $path) -}}
+    {{- $image := . -}}
+    {{- if in (slice "image/jpeg" "image/png" "image/webp") .MediaType.Type -}}
+      {{- if gt .Width 1200 -}}
+        {{- $image = .Resize "1200x" -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $url = $image.Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

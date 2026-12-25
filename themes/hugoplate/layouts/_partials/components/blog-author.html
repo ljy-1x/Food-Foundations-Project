@@ -1,0 +1,8 @@
+{{ with .Params.author }}
+  <i class="fa-regular fa-circle-user mr-2" aria-hidden="true"></i>
+  {{ with partial "components/author-profile.html" $ }}
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{ else }}
+    {{ . }}
+  {{ end }}
+{{ end }}

@@ -1,9 +1,8 @@
 ---
+meta_title: "Tween Quesadilla Workshop at Kingsbridge Heights"
+description: "Tweens at Kingsbridge Heights Community Center made black bean and vegetable quesadillas and learned how tortillas and beans contribute to a meal."
 title: Making Black Bean and Vegetable Quesadillas at Kingsbridge Heights
   Community Center
-meta_title: "Black Bean and Vegetable Quesadillas at Kingsbridge Heights"
-description: "Tweens made quesadillas with Food Foundations and looked at what
-  tortillas, beans and vegetables bring to a meal."
 date: 2026-09-25T20:22:00.000Z
 image: ""
 categories:

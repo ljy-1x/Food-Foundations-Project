@@ -1,11 +1,6 @@
 ---
+meta_title: "Family Food Literacy and Community Workshops in NYC"
+description: "Learn how Food Foundations Project supports NYC families with hands-on nutrition workshops, caregiver resources and simple food exploration routines for home."
 title: "Family & Community Engagement"
 layout: "family-community-engagement"
-meta_title: "Family & Community Engagement for Food Literacy | Food Foundations Project"
-description: "Discover how Food Foundations Project helps families and communities support children’s food literacy, nutrition habits, and positive food experiences at home."
-keywords:
-  - family food literacy
-  - community nutrition education
-  - caregiver food education
-  - healthy habits at home
 ---
