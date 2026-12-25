@@ -1,6 +1,7 @@
 ---
 meta_title: "Family Nutrition Activity at Bensonhurst Park"
-description: "At a Pineapple Ride event in Brooklyn, families stopped by for a quick activity on food groups, hydration and how to put together a snack."
+description: "At a Pineapple Ride event in Brooklyn, families stopped by for a
+  quick activity on food groups, hydration and how to put together a snack."
 title: "Pineapple Ride: Nutrition Activity at Bensonhurst Park"
 date: 2026-08-01T15:00:00.000Z
 image: "/images/IMG_7481.jpeg"
@@ -37,7 +38,7 @@ The drink activity used a scenario about playing outside. Participants considere
 
 The question did not have to be answered by declaring one drink universally good and the other bad. Water is usually a practical choice for ordinary hydration, while sports drinks may have a more specific use during prolonged or demanding physical activity.
 
-Using a real bottle as a visual example made it possible to discuss the purpose of the drink and the circumstances in which someone might choose it. The bottle was part of the activity and was not served to participants.
+Using a real bottle as a visual example made it possible to discuss the purpose of the drink and the circumstances in which someone might choose it. We showed participants the bottle without serving the drink.
 
 ##### Building a snack
 
@@ -45,7 +46,7 @@ Families could also use a set of food choices to put together a snack. The activ
 
 There was no single correct snack. A person might combine fruit with yogurt, crackers with cheese, or another set of familiar foods. Preferences, allergies, cost, availability, and cultural habits can all affect what makes sense for a particular family.
 
-The purpose was to practice looking at how foods can fit together, not to produce a supposedly perfect combination.
+The goal was to practice putting foods together in ways that work for each family.
 
 ##### Looking at a food label
 
