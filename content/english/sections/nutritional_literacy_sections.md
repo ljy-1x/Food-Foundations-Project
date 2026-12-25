@@ -20,7 +20,7 @@ cards:
     accent_color: "#FDF0E6"
   - name: Reading Labels
     accent_color: "#FDF0E6"
-    content: Students learn how to read nutrition facts and other information on
-      food packaging so they can make informed choices.
+    content: Students learn how to read the Nutrition Facts label and other
+      information on food packaging so they can make informed choices.
 ---
 Our curriculum introduces nutrition in clear, age-appropriate terms for K–8 students. In virtual and in-person lessons, students learn how food supports daily life and practice making informed choices without treating eating as a test.
