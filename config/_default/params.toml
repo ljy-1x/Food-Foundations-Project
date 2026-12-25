@@ -26,6 +26,9 @@ google_tag_manager = "" # example: G-XXXXXXXXXX
 google_adsense = ""     # example: ca-pub-xxxxxxxxxxxxxxxx
 # custom script on header, example: custom_script= "<script>console.log(\"Hello World\")</script>"
 custom_script = ""
+# Set by the Vercel production build.
+verceltelemetry = false
+noindex = false
 # copyright
 copyright = ""
 

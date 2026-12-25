@@ -1,4 +1,4 @@
 User-agent: *
-{{ if hugo.IsProduction -}}
+{{ if and hugo.IsProduction (not site.Params.noindex) -}}
 Sitemap: {{ "sitemap.xml" | absURL }}
 {{ end -}}

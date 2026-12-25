@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
-@plugin 'tailwind-bootstrap-grid';
+/* Pass the grid's default gutter explicitly for its Zod 4 parser. */
+@plugin 'tailwind-bootstrap-grid' {
+  grid_gutters: 0, 0;
+}
 @source "hugo_stats.json";
 @custom-variant dark (&:where(.dark, .dark *));
 

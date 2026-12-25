@@ -74,7 +74,7 @@ more:
     button:
       enable: true
       label: Request a Free Workshop!
-      link: https://docs.google.com/forms/d/1ajT7dG3m0VOb9fVWeE8DAl7i8pEzcdqpbonmYU77hJQ/edit
+      link: https://docs.google.com/forms/d/e/1FAIpQLSdCe8ok7NcWTrTUoV_yCnP-YstTGYKO1Esra3vO9ZcHg0gplQ/viewform
   - title: Volunteering
     background_color: "#E5F2E7"
     image: /images/example-lesson.jpeg

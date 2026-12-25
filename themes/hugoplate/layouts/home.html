@@ -3,9 +3,9 @@
   {{ with .Params.banner }}
     <section class="section pt-8 md:pt-14">
       <div class="container">
-        <div class="home-text row justify-center">
+        <div class="row justify-center">
           <div class="lg:col-9 md:col-9 mb-8 text-center">
-            <h1 class="mb-4 text-3xl md:text-4xl lg:text-5xl xl:text-h1" data-typing-effect>
+            <h1 class="mb-4 text-3xl md:text-4xl lg:text-5xl xl:text-h1">
               {{ .title | markdownify }}
             </h1>
             <p class="mb-8 text-base md:text-lg lg:text-xl">
@@ -27,81 +27,47 @@
               {{ end }}
             </div>
           </div>
-          <div class="col-12 flex justify-center">
-            {{/* image modules comes from https://github.com/gethugothemes/hugo-modules/tree/master/images */}}
-            <iframe
-              class="mx-auto block aspect-video w-full rounded-lg md:w-3/4"
-              title="Food Foundations Project workshop at the Bronx Children’s Museum"
-              src="https://player.mux.com/PQcvcP68rdHw2JvPWalPj02UPXStujSYMx9zqYmO74iA?metadata-video-title=Food+Foundations+Project+%40+BxCM&video-title=Food+Foundations+Project+%40+BxCM&thumbnail-time=60"
-              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-              allowfullscreen
-            ></iframe>
+          <div class="col-12">
+            {{ $videoURL := "https://player.mux.com/PQcvcP68rdHw2JvPWalPj02UPXStujSYMx9zqYmO74iA?metadata-video-title=Food+Foundations+Project+%40+BxCM&video-title=Food+Foundations+Project+%40+BxCM&thumbnail-time=60" }}
+            {{ $poster := resources.Get "images/IMG_7410.png" }}
+            {{ $small := $poster.Fill "480x270 webp q76" }}
+            {{ $large := $poster.Fill "960x540 webp q76" }}
+            <div class="mx-auto w-full text-center md:w-3/4" data-workshop-video>
+              <a class="relative block aspect-video rounded-lg" href="{{ $videoURL }}" data-video-poster>
+                <img
+                  class="h-full w-full rounded-lg object-cover"
+                  src="{{ $small.RelPermalink }}"
+                  srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
+                  sizes="(min-width: 1280px) 960px, (min-width: 768px) 75vw, 100vw"
+                  width="960" height="540" alt="" />
+                <span class="btn btn-primary absolute right-3 bottom-3 left-3 sm:right-auto">
+                  Play the workshop video
+                </span>
+              </a>
+              <template>
+                <iframe
+                  class="block aspect-video w-full rounded-lg"
+                  title="Food Foundations Project workshop at the Bronx Children’s Museum"
+                  src="{{ $videoURL }}&autoplay=true"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowfullscreen></iframe>
+              </template>
+              <p class="mt-2" data-video-fallback hidden>
+                <a class="underline" href="{{ $videoURL }}">Open the video on Mux</a>
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
   {{ end }}
   <!-- /Banner -->
-  <section class="marquee-bar">
-    <div class="marquee-track" aria-hidden="true">
-      <div class="marquee-group">
-        <span class="marquee-item">Fresh food ideas</span>
-        <span class="marquee-item">Kid-friendly recipes</span>
-        <span class="marquee-item">Nutrition tips</span>
-        <span class="marquee-item">Family mealtime fun</span>
-      </div>
-      <div class="marquee-group">
-        <span class="marquee-item">Fresh food ideas</span>
-        <span class="marquee-item">Kid-friendly recipes</span>
-        <span class="marquee-item">Nutrition tips</span>
-        <span class="marquee-item">Family mealtime fun</span>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const track = document.querySelector('.marquee-track');
-      const wrapper = document.querySelector('.marquee-bar');
-      if (!track || !wrapper) return;
-
-      const groups = Array.from(track.querySelectorAll('.marquee-group'));
-      if (groups.length === 0) return;
-
-      const baseWidth = groups[0].getBoundingClientRect().width;
-      if (!baseWidth) return;
-
-      const wrapperWidth = wrapper.getBoundingClientRect().width;
-      const minTrackWidth = wrapperWidth + baseWidth;
-      let currentWidth = track.getBoundingClientRect().width;
-      const templateGroup = groups[0];
-
-      while (currentWidth < minTrackWidth) {
-        const clone = templateGroup.cloneNode(true);
-        track.appendChild(clone);
-        currentWidth = track.getBoundingClientRect().width;
-      }
-
-      const speed = 100; // pixels per second
-      let offset = -baseWidth;
-      let last = performance.now();
-
-      function step(now) {
-        const delta = (now - last) / 1000;
-        last = now;
-        offset += delta * speed;
-
-        if (offset >= 0) {
-          offset -= baseWidth;
-        }
-
-        track.style.transform = `translateX(${offset}px)`;
-        requestAnimationFrame(step);
-      }
-
-      requestAnimationFrame(step);
-    });
-  </script>
+  <ul class="home-topics" aria-label="Topics" role="list">
+    <li>Fresh food ideas</li>
+    <li>Kid-friendly recipes</li>
+    <li>Nutrition tips</li>
+    <li>Family mealtime fun</li>
+  </ul>
 
   <!-- Features -->
   {{ range $i, $e:= .Params.features }}

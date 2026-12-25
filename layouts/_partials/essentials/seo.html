@@ -1,4 +1,5 @@
 {{- $is404 := eq .Kind "404" -}}
+{{- $noindex := or $is404 site.Params.noindex (.Param "noindex") (not hugo.IsProduction) -}}
 {{- $isBlog := and .IsPage (eq .Section "blog") -}}
 {{- $title := .Params.meta_title | default (printf "%s | %s" .Title site.Title) -}}
 {{- $description := .Params.meta_description | default .Description -}}
@@ -15,7 +16,7 @@
   {{- end -}}
 {{- end -}}
 <title>{{ $title }}</title>
-{{ if or $is404 (.Param "noindex") (not hugo.IsProduction) }}
+{{ if $noindex }}
   <meta name="robots" content="noindex" />
 {{ end }}
 {{ if not $is404 }}
@@ -74,7 +75,7 @@
     {{ if not .PublishDate.IsZero }}<meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}" />{{ end }}
     {{ if .Lastmod.After .PublishDate }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />{{ end }}
   {{ end }}
-  {{ if not (.Param "noindex") }}
+  {{ if not $noindex }}
     {{ partial "essentials/structured-data.html" (dict "page" . "canonical" $canonical "description" $description "articleImage" (cond $pageImage $imageURL "")) }}
   {{ end }}
 {{ end }}

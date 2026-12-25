@@ -1,6 +1,6 @@
 <header
   class="header {{ if site.Params.navbar_fixed }}sticky top-0{{ end }} z-30">
-  <nav class="navbar container">
+  <nav class="navbar container" aria-label="Main navigation">
     <!-- logo -->
     <div class="order-0 lg:ml-4">
       <!-- navbar brand/logo -->
@@ -10,16 +10,19 @@
       </a>
     </div>
     <!-- navbar toggler -->
-    <input id="nav-toggle" type="checkbox" class="hidden" />
+    <input
+      id="nav-toggle"
+      type="checkbox"
+      class="sr-only xl:hidden"
+      aria-label="Show navigation menu"
+      aria-controls="nav-menu" />
     <label
       for="nav-toggle"
       class="order-3 cursor-pointer flex items-center xl:hidden text-text-dark dark:text-white xl:order-1">
-      <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20">
-        <title>{{ T "menu-open" | default "Menu Open" }}</title>
+      <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
       </svg>
-      <svg id="hide-button" class="h-6 fill-current hidden" viewBox="0 0 20 20">
-        <title>{{ T "menu-close" | default "Menu Close" }}</title>
+      <svg id="hide-button" class="h-6 fill-current hidden" viewBox="0 0 20 20" aria-hidden="true">
         <polygon
           points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
           transform="rotate(45 10 10)"></polygon>
@@ -85,6 +88,7 @@
                     class="nav-dropdown-link {{ if $active }}
                       active
                     {{- end -}}"
+                    {{ if eq $childURL $pageURL }}aria-current="page"{{ end }}
                     {{ if findRE `^http` .URL }}
                       target="_blank" rel="noopener"
                     {{ end }}
@@ -106,6 +110,7 @@
           <li class="nav-item">
             <a
               class="nav-link {{ if $active }}active{{- end -}}"
+              {{ if eq $menuURL $pageURL }}aria-current="page"{{ end }}
               {{ if findRE `^http` .URL }}
                 target="_blank" rel="noopener"
               {{ end }}

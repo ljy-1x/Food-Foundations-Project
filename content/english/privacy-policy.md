@@ -104,7 +104,9 @@ Food Foundations previously used a Wix website while the current .org website wa
 
 The website may use cookies or similar tools needed to load pages, protect the site, process forms, or remember basic settings.
 
-Food Foundations does not currently use analytics tools to track website visitors.
+We use Vercel Web Analytics to understand which pages people visit and Vercel Speed Insights to measure how quickly pages load and respond. Vercel may process the page URL, referrer, approximate location, browser, device type, and performance measurements for these services. Form submissions are handled separately by the form provider.
+
+Mux hosts the homepage video. When you open the video, your browser connects to Mux to load and play it.
 
 Food Foundations does not knowingly use advertising, behavioral-tracking, or analytics cookies. Vercel and other infrastructure providers may still process basic technical information needed to deliver, secure, and maintain the website.
 

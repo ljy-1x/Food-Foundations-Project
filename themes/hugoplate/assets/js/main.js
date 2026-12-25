@@ -4,6 +4,23 @@ document.addEventListener("DOMContentLoaded", function () {
   const mobileViewport = window.matchMedia("(max-width: 767px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const workshopVideo = document.querySelector("[data-workshop-video]");
+  if (workshopVideo) {
+    const poster = workshopVideo.querySelector("[data-video-poster]");
+    const template = workshopVideo.querySelector("template");
+    const fallback = workshopVideo.querySelector("[data-video-fallback]");
+
+    poster.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const player = template.content.firstElementChild.cloneNode(true);
+      poster.replaceWith(player);
+      fallback.hidden = false;
+      player.focus();
+    });
+  }
+
   const startTyping = (title) => {
     if (mobileViewport.matches || reducedMotion.matches) return;
     const text = title.textContent.trim();
@@ -31,6 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const startCounter = (counter) => {
+    if (reducedMotion.matches) return;
     const match = counter.textContent.match(/^(\s*)([\d,]+)([\s\S]*)$/);
     if (!match) return;
 
@@ -109,6 +127,11 @@ document.addEventListener("DOMContentLoaded", function () {
   );
 
   if (homeRevealItems.length) {
+    if (!reducedMotion.matches) document.documentElement.classList.add("reveal-enabled");
+    reducedMotion.addEventListener("change", (event) => {
+      document.documentElement.classList.toggle("reveal-enabled", !event.matches);
+    });
+
     const revealItem = (item) => {
       if (item.classList.contains("visible")) return;
       const section = item.closest("section");

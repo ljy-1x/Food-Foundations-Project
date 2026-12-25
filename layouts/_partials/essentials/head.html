@@ -38,25 +38,14 @@
 {{ end }}
 
 
-<!-- vercel analytics -->
-{{/* https://vercel.com/docs/analytics/quickstart */}}
-{{ if hugo.IsProduction }}
-  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
-{{ else }}
-  <script
-    defer
-    src="https://cdn.vercel-insights.com/v1/script.debug.js"></script>
-{{ end }}
-
-
-<!-- vercel speed insights -->
-{{/* https://vercel.com/docs/speed-insights/quickstart */}}
-{{ if hugo.IsProduction }}
+{{ if site.Params.verceltelemetry }}
+  {{/* Vercel serves both scripts on the production domain. */}}
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
-{{ else }}
-  <script
-    defer
-    src="https://va.vercel-scripts.com/v1/speed-insights/script.debug.js"></script>
 {{ end }}
 
 
