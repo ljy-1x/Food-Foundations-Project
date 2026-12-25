@@ -229,7 +229,73 @@ html {
 }
 
 .home-topics {
-  @apply bg-primary text-text-dark flex flex-wrap justify-center gap-x-8 gap-y-2 px-4 py-3 text-center text-sm font-semibold;
+  @apply bg-primary text-text-dark grid items-center gap-2 py-2 text-center text-sm font-semibold;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.home-topics-track {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.home-topics-list {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 100%;
+  justify-content: space-around;
+  gap: 2rem;
+  padding-inline: 1rem;
+  white-space: nowrap;
+  animation: scroll-home-topics 18s linear infinite;
+}
+
+@keyframes scroll-home-topics {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.home-topics-control {
+  grid-column: 2;
+  grid-row: 1;
+  margin-inline-end: 0.5rem;
+  cursor: pointer;
+}
+
+#pause-home-topics:focus-visible + .home-topics-control {
+  outline: 2px solid var(--color-text-dark);
+  outline-offset: 2px;
+}
+
+#pause-home-topics:checked ~ .home-topics-track .home-topics-list {
+  animation-play-state: paused;
+}
+
+#pause-home-topics:not(:checked) + .home-topics-control span:last-child,
+#pause-home-topics:checked + .home-topics-control span:first-child {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pause-home-topics,
+  .home-topics-control,
+  .home-topics-list[aria-hidden] {
+    display: none;
+  }
+
+  .home-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-topics-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+    white-space: normal;
+    animation: none;
+  }
 }
 
 .blog-post-prose {

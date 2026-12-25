@@ -62,12 +62,21 @@
     </section>
   {{ end }}
   <!-- /Banner -->
-  <ul class="home-topics" aria-label="Topics" role="list">
-    <li>Fresh food ideas</li>
-    <li>Kid-friendly recipes</li>
-    <li>Nutrition tips</li>
-    <li>Family mealtime fun</li>
-  </ul>
+  {{ $topics := slice "Fresh food ideas" "Kid-friendly recipes" "Nutrition tips" "Family mealtime fun" }}
+  <div class="home-topics">
+    <input id="pause-home-topics" type="checkbox" class="sr-only" aria-label="Pause scrolling topics" />
+    <label for="pause-home-topics" class="home-topics-control btn btn-primary btn-sm">
+      <span aria-hidden="true">Pause</span>
+      <span aria-hidden="true">Resume</span>
+    </label>
+    <div class="home-topics-track">
+      {{ range $index, $_ := (slice 0 1) }}
+        <ul class="home-topics-list" role="list" {{ if $index }}aria-hidden="true"{{ else }}aria-label="Topics"{{ end }}>
+          {{ range $topics }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </div>
 
   <!-- Features -->
   {{ range $i, $e:= .Params.features }}
@@ -155,16 +164,15 @@
           </div>
           <div class="grid grid-cols-3 gap-4 md:grid-cols-6 md:gap-6">
             {{ range .Params.orgs }}
-                {{ $orgs := . }}
-                <div class="home-image h-full max-h-32 min-h-0 overflow-hidden">
+                <div class="home-image h-full max-h-32 min-h-0">
                 <div class="flex h-full max-h-full min-h-0 flex-col justify-center rounded-lg px-0 py-2 dark:bg-darkmode-light" style="background-color: {{ .accent_color | default "transparent" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
                     {{ with .button }}
                     {{ if .enable }}
                         <a
-                        class="btn btn-primary home-button inline-flex max-h-full w-full min-w-0 max-w-full flex-col items-center justify-center self-center px-1 py-1 text-center text-[10px] leading-tight md:w-auto md:px-5 md:py-2 md:text-sm"
+                        class="media-unframed home-button inline-flex max-h-full w-full min-w-0 max-w-full flex-col items-center justify-center self-center px-1 py-1 md:w-auto md:px-5 md:py-2"
                         href="{{ .link | absURL }}"
                         {{ if strings.HasPrefix .link `http` }} target="_blank" rel="noopener"{{ end }}
-                        style="background-color: {{ .button_color | default "transparent" }}; border: none; color: {{ .button_text_color | default "#fff" }};">
+                        style="background-color: {{ .button_color | default "transparent" }};">
                         {{ partial "image" (dict "Src" .image "Alt" "" "Class" "mb-1 h-auto max-h-20 max-w-full object-contain md:mb-2 md:max-w-[180px]") }}
                         <span class="sr-only">{{ .label }}</span>
                         </a>

@@ -7,7 +7,7 @@
 }
 
 .btn-primary {
-  @apply border-primary bg-primary text-text-dark dark:border-darkmode-primary dark:bg-darkmode-primary;
+  @apply border-[#2f732c] bg-[#2f732c] text-white;
 }
 
 .btn-outline-primary {
