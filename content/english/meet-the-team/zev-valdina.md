@@ -1,7 +1,7 @@
 ---
 title: Zev Valdina
 position: Founder
-image: "/images/zev-700.webp"
+image: "/images/Portrait-Circle.png"
 description: this is meta description
 weight: 1
 social:
