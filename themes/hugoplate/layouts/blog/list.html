@@ -1,17 +1,17 @@
 {{ define "main" }}
 
 
-  <section class="section">
+  <section class="section overflow-x-clip">
     <div class="container">
       <h1 class="h2 home-text mb-4">{{ .Title }}</h1>
       <p data-slide-right class="mb-8">{{ .Description }}</p>
       <div class="row gx-5">
         <!-- blog posts -->
         <div class="lg:col-8">
-          <div class="row">
+          <div class="mb-8 grid gap-x-7 gap-y-8 md:grid-cols-2 md:gap-x-9 md:gap-y-10">
             {{ $paginator:= .Paginate .RegularPages }}
             {{ range $paginator.Pages }}
-              <div class="md:col-6 mb-14 home-text">
+              <div class="home-text min-w-0 rounded-xl border border-text/15 bg-body p-5 shadow-sm md:p-6 dark:border-darkmode-border dark:bg-darkmode-body">
                 {{ partial "components/blog-card" . }}
               </div>
             {{ end }}

@@ -6,42 +6,42 @@
       <div class="row">
         <div class="md:col-10 lg:col-6 mx-auto">
           <h1 class="h2 mb-4">{{ .Title }}</h1>
-          <p class="font-secondary mb-10">You can reach us at thefoodfoundationsproject@gmail.com or you may fill out the form below and we will get back to you as soon as possible.</p>
+          <p class="font-secondary mb-6 md:mb-10">You can reach us at thefoodfoundationsproject@gmail.com or you may fill out the form below and we will get back to you as soon as possible.</p>
           <form action="{{ site.Params.contact_form_action }}" method="POST">
             <div class="mb-6">
-              <label for="name" class="form-label">
+              <label for="name" class="form-label mb-2 md:mb-4">
                 {{ T "full-name" | default "Full Name" }} <span class="text-red-500">*</span>
               </label>
               <input
                 id="name"
                 name="name"
-                class="form-input"
+                class="form-input px-4 md:px-6"
                 placeholder="{{ T "john-doe" | default "John Doe" }}"
                 type="text" />
             </div>
             <div class="mb-6">
-              <label for="email" class="form-label">
+              <label for="email" class="form-label mb-2 md:mb-4">
                 {{ T "working-mail" | default "Working Mail" }} <span class="text-red-500">*</span>
               </label>
               <input
                 id="email"
                 name="email"
-                class="form-input"
+                class="form-input px-4 md:px-6"
                 placeholder="{{ T "john-doe-email" | default "john.doe@email.com" }}"
                 type="email" />
             </div>
             <div class="mb-6">
-              <label for="message" class="form-label">
+              <label for="message" class="form-label mb-2 md:mb-4">
                 {{ T "message" | default "Questions, Comments, or Concerns?" }} <span class="text-red-500">*</span>
               </label>
               <textarea
                 id="message"
                 name="message"
-                class="form-input"
+                class="form-input px-4 md:px-6"
                 placeholder="{{ T "message-goes-here" | default "Message goes here..." }}"
                 rows="8"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">{{ T "submit" | default "Submit" }}</button>
+            <button type="submit" class="btn btn-primary min-h-11">{{ T "submit" | default "Submit" }}</button>
           </form>
         </div>
       </div>

@@ -1,7 +1,7 @@
 {{ define "main" }}
   <!-- Banner -->
   {{ with .Params.banner }}
-    <section class="section pt-14">
+    <section class="section pt-8 md:pt-14">
       <div class="container">
         <div class="home-text row justify-center">
           <div class="lg:col-9 md:col-9 mb-8 text-center">
@@ -11,27 +11,28 @@
             <p class="mb-8 text-base md:text-lg lg:text-xl">
               {{ .content | markdownify }}
             </p>
-            <a class="btn btn-primary home-button" href="{{ relref $ "/curriculum" }}">Explore the curriculum</a>
-            {{ with .button }}
-              {{ if .enable }}
-                <a
-                  class="btn btn-primary home-button"
-                  href="{{ .link | absURL }}"
-                  {{ if strings.HasPrefix .link `http` }}
-                    target="_blank" rel="noopener"
-                  {{ end }}>
-                  {{ .label }}
-                </a>
+            <div class="flex flex-wrap justify-center gap-3">
+              <a class="btn btn-primary home-button" href="{{ relref $ "/curriculum" }}">Explore the curriculum</a>
+              {{ with .button }}
+                {{ if .enable }}
+                  <a
+                    class="btn btn-primary home-button"
+                    href="{{ .link | absURL }}"
+                    {{ if strings.HasPrefix .link `http` }}
+                      target="_blank" rel="noopener"
+                    {{ end }}>
+                    {{ .label }}
+                  </a>
+                {{ end }}
               {{ end }}
-            {{ end }}
+            </div>
           </div>
           <div class="col-12 flex justify-center">
             {{/* image modules comes from https://github.com/gethugothemes/hugo-modules/tree/master/images */}}
             <iframe
-              class="mx-auto block rounded-lg"
+              class="mx-auto block aspect-video w-full rounded-lg md:w-3/4"
               title="Food Foundations Project workshop at the Bronx Children’s Museum"
               src="https://player.mux.com/PQcvcP68rdHw2JvPWalPj02UPXStujSYMx9zqYmO74iA?metadata-video-title=Food+Foundations+Project+%40+BxCM&video-title=Food+Foundations+Project+%40+BxCM&thumbnail-time=60"
-              style="width: 75%; aspect-ratio: 16/9;"
               allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
               allowfullscreen
             ></iframe>
@@ -113,7 +114,7 @@
               lg:pr-4
             {{ else }}
               lg:pl-4
-            {{ end }} md:col-5 mb-2 xl:col-4">
+            {{ end }} md:col-5 mb-5 md:mb-2 xl:col-4">
             <div data-parallax data-parallax-direction="{{ if modBool $i 2 }}down{{ else }}up{{ end }}" data-parallax-speed="0.12">
               {{ partial "image" (dict "Src" .image "Alt" (.alt | default .title) "Class" "home-image w-full rounded-lg md:h-[320px] md:object-cover xl:h-auto xl:w-auto xl:object-contain" "DisplaySM" "1040x" "DisplayMD" "640x") }}
             </div>
@@ -122,7 +123,7 @@
             class="{{ if not (modBool $i 2) }}
               md:order-1
             {{ end }} min-w-0 md:col-7 lg:col-7 xl:col-7">
-            <h2 class="mb-4 mt-3 text-2xl md:text-3xl lg:text-4xl xl:text-h2" data-typing-effect>
+            <h2 class="mb-4 md:mt-3 text-2xl md:text-3xl lg:text-4xl xl:text-h2" data-typing-effect>
               {{ .title | markdownify }}
             </h2>
             <p class="mb-8 text-base md:text-lg lg:text-xl xl:text-2xl">
@@ -153,18 +154,18 @@
 
   {{ with site.GetPage "sections/stats"}}
     {{ if .Params.enable }}
-      <section class="section pt-10 md:pt-20 pb-0 mt-10 mb-0" data-parallax data-parallax-direction="up" data-parallax-speed="0.08">
+      <section class="section pt-8 md:pt-20 pb-0 md:mt-10 mb-0" data-parallax data-parallax-direction="up" data-parallax-speed="0.08">
         <div class="container">
           <div class="row">
-            <div class="md:col-10 lg:col-8 xl:col-6 mx-auto mb-12 text-center">
+            <div class="md:col-10 lg:col-8 xl:col-6 mx-auto mb-6 text-center md:mb-12">
               <h2 class="mb-6 text-2xl md:text-3xl lg:text-4xl xl:text-h2 home-text" data-parallax data-parallax-direction="down" data-parallax-speed="0.08">{{ .Title | markdownify }}</h2>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-6">
+          <div class="grid grid-cols-2 gap-3 md:gap-6">
             {{ range .Params.stats }}
                 {{ $stats := . }}
                 <div class="home-image h-full">
-                <div class="h-full flex flex-col dark:bg-darkmode-light rounded-lg px-7 py-10" style="background-color: {{ .accent_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
+                <div class="h-full flex flex-col dark:bg-darkmode-light rounded-lg px-3 py-5 md:px-7 md:py-10" style="background-color: {{ .accent_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }};">
                     <p class="home-text grow text-center text-base md:text-lg lg:text-xl xl:text-2xl" data-stat-counter style="color: {{ .content_color | default "#422D25" }};">
                     {{ .content | markdownify }}
                     </p>
@@ -183,10 +184,10 @@
                 </div>
             {{ end }}
           </div>
-          <div class="md:col-10 lg:col-8 xl:col-6 mx-auto mb-12 text-center">
-              <p class="mb-6 mt-15 text-base md:text-lg lg:text-xl xl:text-2xl home-text" data-parallax data-parallax-direction="up" data-parallax-speed="0.08">{{ .Params.orgtitle | markdownify }}</p>
+          <div class="md:col-10 lg:col-8 xl:col-6 mx-auto mb-6 text-center md:mb-12">
+              <p class="mb-4 mt-8 md:mb-6 md:mt-15 text-base md:text-lg lg:text-xl xl:text-2xl home-text" data-parallax data-parallax-direction="up" data-parallax-speed="0.08">{{ .Params.orgtitle | markdownify }}</p>
           </div>
-          <div class="grid grid-cols-6 gap-1 md:gap-6">
+          <div class="grid grid-cols-3 gap-4 md:grid-cols-6 md:gap-6">
             {{ range .Params.orgs }}
                 {{ $orgs := . }}
                 <div class="home-image h-full max-h-32 min-h-0 overflow-hidden">
@@ -215,10 +216,10 @@
   <!-- Testimonials -->
   {{ with site.GetPage "sections/testimonial" }}
     {{ if .Params.enable }}
-      <section class="section mt-0 pb-0 pt-10 mb-20" id="bottom">
+      <section class="section mt-0 pb-0 pt-10 mb-10 md:mb-20" id="bottom">
         <div class="container">
           <div class="row">
-            <div class="md:col-10 lg:col-8 xl:col-6 mx-auto mb-12 text-center">
+            <div class="md:col-10 lg:col-8 xl:col-6 mx-auto mb-6 text-center md:mb-12">
               <h2 class="home-text mb-4 text-2xl md:text-3xl lg:text-4xl xl:text-h2">
                 {{ .Title | markdownify }}
               </h2>

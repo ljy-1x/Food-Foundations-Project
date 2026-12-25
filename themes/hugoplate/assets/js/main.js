@@ -1,7 +1,11 @@
 // main script
 
 document.addEventListener("DOMContentLoaded", function () {
+  const mobileViewport = window.matchMedia("(max-width: 767px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   const startTyping = (title) => {
+    if (mobileViewport.matches || reducedMotion.matches) return;
     const text = title.textContent.trim();
     if (!text) return;
 
@@ -87,13 +91,14 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("[data-scroll-bottom]").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.preventDefault();
+      const behavior = reducedMotion.matches ? "instant" : "smooth";
       const target = document.querySelector("#bottom");
       if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ behavior, block: "start" });
       } else {
         window.scrollTo({
           top: document.documentElement.scrollHeight,
-          behavior: "smooth",
+          behavior,
         });
       }
     });
@@ -129,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
           });
         },
-        { threshold: 0.01, rootMargin: "0px 0px -16% 0px" }
+        { threshold: 0.01, rootMargin: mobileViewport.matches ? "0px 0px 10% 0px" : "0px 0px -16% 0px" }
       );
       homeRevealItems.forEach((item) => observer.observe(item));
     } else {
@@ -138,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const parallaxItems = document.querySelectorAll("[data-parallax]");
-  if (parallaxItems.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (parallaxItems.length) {
     let parallaxFrame;
 
     const updateParallax = () => {
@@ -156,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     const requestParallaxUpdate = () => {
-      if (parallaxFrame === undefined) {
+      if (!mobileViewport.matches && !reducedMotion.matches && parallaxFrame === undefined) {
         parallaxFrame = window.requestAnimationFrame(updateParallax);
       }
     };

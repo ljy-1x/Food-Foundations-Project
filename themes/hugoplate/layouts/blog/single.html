@@ -5,8 +5,8 @@
         <article class="lg:col-10">
           {{ $image:= .Params.image }}
           {{ if $image }}
-            <figure class="mb-10">
-              <div class="h-64 w-full overflow-hidden rounded-lg">
+            <figure class="mb-6 md:mb-10">
+              <div class="aspect-video w-full md:h-64 md:aspect-auto overflow-hidden rounded-lg">
                 {{ partial "image" (dict "Src" $image "Context" .Page "Alt" (.Params.image_alt | default .Title) "Class" "!h-full !w-full block object-cover object-center") }}
               </div>
               {{ with .Params.image_credit }}
@@ -17,19 +17,19 @@
           <h1 class="h4 mb-4">
             {{ .Title }}
           </h1>
-          <ul class="mb-4">
+          <ul class="mb-6 flex flex-wrap gap-x-4 gap-y-2 md:mb-4 md:block">
             {{ if .Params.author }}
-              <li class="mr-4 inline-block">{{ partial "components/blog-author.html" . }}</li>
+              <li class="inline-block md:mr-4">{{ partial "components/blog-author.html" . }}</li>
             {{ end }}
             {{ with .GetTerms "categories" }}
-              <li class="mr-4 inline-block">
+              <li class="inline-block md:mr-4">
                 <i class="fa-regular fa-folder mr-2" aria-hidden="true"></i>
                 {{ range $index, $category := . }}
                   {{ if $index }}, {{ end }}<a href="{{ $category.RelPermalink }}">{{ $category.LinkTitle }}</a>
                 {{ end }}
               </li>
             {{ end }}
-            <li class="mr-4 inline-block">
+            <li class="inline-block md:mr-4">
               <i class="fa-regular fa-clock mr-2"></i>
               <time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format ":date_long" .PublishDate }}</time>
             </li>
@@ -42,7 +42,7 @@
           </div>
           <div class="row items-start justify-between">
             {{ with .GetTerms "tags" }}
-              <div class="lg:col-6 mb-10 flex items-center lg:mb-0">
+              <div class="lg:col-6 mb-6 flex flex-wrap items-center gap-y-2 md:mb-10 lg:mb-0">
                 <h5 class="mr-3">{{ T "tags" | default "Tags" }} :</h5>
                 <ul>
                   {{ range . }}
@@ -57,7 +57,7 @@
                 </ul>
               </div>
             {{ end }}
-            <div class="lg:col-6 flex items-center lg:justify-end">
+            <div class="lg:col-6 flex flex-wrap items-center gap-y-2 lg:justify-end">
               <h5>{{ T "share" | default "Share" }} :</h5>
               {{ partial "social-share" (dict "Context" . "Class" "share-icons" "Title" .Title "Whatsapp" false "Telegram" false "Linkedin" false "Pinterest" false "Tumblr" false "Vk" false "Reddit" false) }}
             </div>
@@ -76,7 +76,7 @@
       {{ $related = $related | shuffle | first 3 }}
       {{ with $related }}
         <div class="section pb-0">
-          <h2 class="h3 mb-12">
+          <h2 class="h3 mb-6 md:mb-12">
             {{ T "related_posts" | default "Related Posts" }}
           </h2>
           <div class="row">

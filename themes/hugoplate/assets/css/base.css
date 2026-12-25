@@ -22,7 +22,7 @@ h1,
 
 h2,
 .h2 {
-  @apply text-h2-sm md:text-h2;
+  @apply text-4xl md:text-h2;
 }
 
 h3,

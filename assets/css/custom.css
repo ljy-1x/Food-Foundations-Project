@@ -15,6 +15,10 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   [data-parallax] {
     transform: none;
     will-change: auto;
@@ -57,10 +61,43 @@ html {
 }
 
 @media (max-width: 767px) {
-  [class*="text-h"],
-  h1, h2, h3, h4, h5, h6 {
-    text-align: center;
-    font-size: 2em
+  .container {
+    padding-inline: clamp(16px, 5vw, 24px);
+  }
+
+  main,
+  footer {
+    overflow-wrap: anywhere;
+  }
+
+  .header {
+    position: static;
+    padding-block: 0.75rem;
+  }
+
+  .header .navbar-brand {
+    width: clamp(128px, 49vw, 215px);
+  }
+
+  .header .navbar-brand img {
+    width: 100%;
+    height: auto;
+  }
+
+  .header label[for="nav-toggle"],
+  .header [data-target="search-modal"] {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .header [data-target="search-modal"] {
+    margin-inline-end: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .content blockquote {
+    padding: 1rem 1.25rem;
   }
 
   .home-image,
@@ -71,9 +108,7 @@ html {
   .week-row [data-slide-right] {
     opacity: 0;
     transform: none;
-    transition: opacity 0.75s ease-out;
-    transition-delay: var(--home-delay, 0ms);
-    will-change: opacity;
+    transition: opacity 0.3s ease-out;
   }
 
   .home-image.visible,
@@ -223,4 +258,10 @@ html {
 
 .blog-post-prose > :first-child {
   margin-block-start: 0;
+}
+
+@media (max-width: 767px) {
+  .blog-post-prose {
+    font-size: max(1.0625rem, var(--text-base));
+  }
 }
