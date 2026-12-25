@@ -1,58 +1,29 @@
 {{ define "main" }}
   {{ partial "page-header" . }}
-  <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const weekRows = document.querySelectorAll(".week-row");
-            if (!weekRows.length) return;
 
-            weekRows.forEach((row, i) => {
-                row.style.setProperty("--week-delay", `${i * 120}ms`);
-            });
-
-            const observer = new IntersectionObserver(
-                (entries, obs) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                    // trigger ALL rows when the first one is seen
-                    weekRows.forEach((row) => row.classList.add("visible"));
-                    obs.disconnect(); // stop observing entirely
-                    }
-                });
-                },
-                { threshold: 0.01, rootMargin: "0px 0px -10% 0px" }
-            );
-
-            // only observe the first row
-            observer.observe(weekRows[0]);
-        });
-    </script>
-    
-  {{ with site.GetPage "/family-resources/_index" }}
+  {{ with .Params.resources }}
     <section class="section pt-5">
       <div class="container">
-        <div class="row">
-            {{ range .Params.resources }}
-            <div class="week-row">
-                <div class="container-border bg-light dark:bg-darkmode-light rounded p-8 flex flex-col md:flex-row mb-4 justify-between" data-slide-right>
-                    <div>
-                        <h5 class="font-bold mb-4">{{ .name | markdownify }}</h5>
-                    </div>
-                    <div>
-                        {{ with .button }}
-                        {{ if .enable }}
-                            <a
-                            class="btn btn-primary mt-2"
-                            href="{{ .link | absURL }}"
-                            {{ if strings.HasPrefix .link `http` }} target="_blank" rel="noopener"{{ end }}
-                            style="background-color: {{ .button_color | default "#70C963" }}; border-color: {{ .button_color | default "#70C963" }}; color: {{ .button_text_color | default "#fff" }};">
-                            {{ .label }}
-                            </a>
-                        {{ end }}
-                        {{ end }}
-                    </div>
-                </div>
-            </div>
-            {{ end }}
+        <ul class="grid gap-3 sm:gap-4" role="list">
+          {{ range . }}
+            {{ $name := .name }}
+            <li class="container-border flex min-w-0 flex-col gap-3 rounded-lg bg-light px-4 py-4 dark:bg-darkmode-light sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-5">
+              <h2 class="min-w-0 wrap-anywhere text-lg sm:text-xl">{{ $name | markdownify }}</h2>
+              {{ with .button }}
+                {{ if .enable }}
+                  <a
+                    class="btn btn-primary max-w-full self-start wrap-anywhere text-center sm:shrink-0 sm:self-auto"
+                    href="{{ .link | absURL }}"
+                    aria-label="{{ .label }} {{ $name | plainify }}"
+                    {{ if strings.HasPrefix .link `http` }}target="_blank" rel="noopener"{{ end }}
+                    style="background-color: {{ .button_color | default "#70C963" }}; border-color: {{ .button_color | default "#70C963" }}; color: {{ .button_text_color | default "#fff" }};">
+                    {{ .label }}
+                  </a>
+                {{ end }}
+              {{ end }}
+            </li>
+          {{ end }}
+        </ul>
       </div>
     </section>
   {{ end }}

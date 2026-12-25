@@ -229,7 +229,7 @@ html {
 }
 
 .home-topics {
-  @apply bg-primary text-text-dark flex overflow-hidden py-2 text-center text-sm font-semibold;
+  @apply bg-primary text-white flex overflow-hidden py-2 text-center text-sm font-semibold;
 }
 
 .home-topics-list {
