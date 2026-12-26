@@ -60,7 +60,7 @@ exclude = []
 # search module: https://github.com/gethugothemes/hugo-modules/tree/master/search
 [search]
 enable = true
-primary_color = "#121212"
+primary_color = "#121212"#121212"
 include_sections = ["blog"]
 show_image = true
 show_description = true
@@ -77,7 +77,7 @@ content = "<span class='text-center block'>♥️ Loving Hugoplate? <a class='un
 # Search and social sharing defaults
 [metadata]
 description = "Food Foundations Project offers hands-on nutrition education and food literacy workshops for K–8 students and families across New York City."
-image = "images/lunch.jpg"
+image = "/images/food-foundations-sharing.jpg"
 
 
 # site verifications
@@ -99,7 +99,7 @@ button = "I Accept"
 
 # diagrams
 [mermaid]
-js_url = 'https://cdn.jsdelivr.net/npm/mermaid@latest/dist/mermaid.esm.min.mjs'
+js_url = "https://cdn.jsdelivr.net/npm/mermaid@latest/dist/mermaid.esm.min.mjs"
 
 ######################## sidebar widgets #########################
 [widgets]
