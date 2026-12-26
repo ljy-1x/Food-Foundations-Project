@@ -5,7 +5,7 @@ description: "Meet Zev Valdina, founder of Food Foundations Project. He manages
   workshops."
 title: Zev Valdina
 position: Founder
-image: "/images/IMG_9906.png"
+image: "/images/IMG_9906_copy(1).png"
 weight: 1
 social:
   - name: instagram
