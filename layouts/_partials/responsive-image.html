@@ -2,6 +2,7 @@
   Src, Alt, Class: as in the theme's image partial.
   Widths: candidate widths in pixels. Sizes: the HTML sizes attribute.
   MaxHeight: optional rendered height cap in pixels, which also caps Sizes.
+    Sets --image-ratio (width / height) so a class can reserve the width before the image loads.
   Quality: WebP quality. Loading: "lazy" (default) or "eager".
   FetchPriority, Width, Height: optional HTML attributes.
   Context: optional page, to also find images stored beside it.
@@ -34,6 +35,7 @@
     decoding="async"
     {{ with .FetchPriority }}fetchpriority="{{ . }}"{{ end }}
     class="{{ .Class }} img"
+    {{ if .MaxHeight }}style="--image-ratio: {{ div (float $image.Width) $image.Height }}"{{ end }}
     alt="{{ .Alt }}"
     width="{{ .Width | default $largest.Width }}"
     height="{{ .Height | default $largest.Height }}" />
