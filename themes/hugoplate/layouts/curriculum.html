@@ -84,7 +84,7 @@
             if (!weekRows.length) return;
 
             weekRows.forEach((row, i) => {
-                row.style.setProperty("--week-delay", `${i * 120}ms`);
+                row.style.setProperty("--week-delay", `${Math.min(i * 20, 50)}ms`);
             });
 
             const observer = new IntersectionObserver(

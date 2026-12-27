@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const prefix = match[1];
     const suffix = match[3];
     const start = 1;
-    const duration = 1000;
+    const duration = 250;
     const startTime = performance.now();
 
     const updateCounter = (currentTime) => {
@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (section) {
         const sectionItems = Array.from(section.querySelectorAll(revealSelector));
         const order = sectionItems.indexOf(item);
-        item.style.setProperty("--home-delay", `${order * 60}ms`);
+        item.style.setProperty("--home-delay", `${Math.min(order * 20, 50)}ms`);
       }
       item.classList.add("visible");
     };

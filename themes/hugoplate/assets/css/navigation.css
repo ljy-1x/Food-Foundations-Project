@@ -64,7 +64,7 @@
   background-color: var(--color-primary);
   transform: scaleX(0);
   transform-origin: center;
-  animation: nav-underline-expand 300ms ease-out forwards;
+  animation: nav-underline-expand 250ms ease-out forwards;
 }
 
 @keyframes nav-underline-expand {
@@ -113,7 +113,7 @@
   }
 
   span {
-    @apply bg-dark absolute -top-1 left-0 flex h-6 w-6 items-center justify-center rounded-full transition-all duration-300 dark:bg-white;
+    @apply bg-dark absolute -top-1 left-0 flex h-6 w-6 items-center justify-center rounded-full transition-all duration-250 dark:bg-white;
   }
 
   input:checked + label {
