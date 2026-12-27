@@ -8,7 +8,7 @@
 
   &:any-link {
     @variant motion-safe {
-      transition: box-shadow 250ms ease;
+      transition: box-shadow 300ms ease;
     }
 
     @variant hover {

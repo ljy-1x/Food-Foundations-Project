@@ -125,7 +125,7 @@ html {
 
 @media (prefers-reduced-motion: no-preference) {
   .home-title {
-    animation: home-title-fade 250ms ease-out both;
+    animation: home-title-fade 562.5ms ease-out both;
   }
 
   .reveal-enabled :is(.home-image, .home-text, [data-slide-left], [data-slide-right]) {
@@ -134,7 +134,7 @@ html {
 
   .reveal-enabled :is(.home-image.visible, .home-text.visible, [data-slide-left].visible, [data-slide-right].visible),
   .reveal-enabled .week-row.visible :is([data-slide-left], [data-slide-right]) {
-    animation: reveal-content 250ms var(--reveal-easing, ease-out) var(--home-delay, 0ms) both;
+    animation: reveal-content var(--reveal-duration, 225ms) ease-out var(--home-delay, 0ms) both;
   }
 
   .reveal-enabled .week-row.visible :is([data-slide-left], [data-slide-right]) {
@@ -146,20 +146,17 @@ html {
     animation: none;
   }
 
-  [data-slide-left],
-  [data-slide-right] {
-    --reveal-easing: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
   @media (min-width: 768px) {
     .home-image,
     .home-text {
       --reveal-y: 12px;
+      --reveal-duration: 562.5ms;
     }
 
     [data-slide-left],
     [data-slide-right] {
       --reveal-y: 0px;
+      --reveal-duration: 0.6s;
     }
 
     [data-slide-left] { --reveal-x: -40px; }
@@ -222,7 +219,7 @@ html {
   gap: 2rem;
   padding-inline: 1rem;
   white-space: nowrap;
-  animation: scroll-home-topics 14s linear infinite;
+  animation: scroll-home-topics 18s linear infinite;
 }
 
 @keyframes scroll-home-topics {
