@@ -1,0 +1,14 @@
+{{/* Takes Font Awesome CSS and returns it with only the icons this site uses.
+  Icons come from hugo_stats.json (templates), data/social.json, front matter
+  and Markdown, so a new icon added in the editor is picked up on build.
+*/}}
+{{ $sources := slice (jsonify hugo.Data.social) }}
+{{ with resources.Get "notwatching/hugo_stats.json" }}{{ $sources = $sources | append .Content }}{{ end }}
+{{ range site.Pages }}{{ $sources = $sources | append (jsonify .Params.social) .RawContent }}{{ end }}
+{{ $used := findRE `fa-[a-z0-9-]+` (delimit $sources " ") | uniq }}
+{{ $iconRule := `\.fa-[a-z0-9-]+ \{\s*--fa: [^}]*\}\s*` }}
+{{ $css := . | replaceRE $iconRule "" | replaceRE `font-display: block` "font-display: swap" }}
+{{ range $used }}
+  {{ with findRE (printf `\.%s \{\s*--fa: [^}]*\}` .) $ 1 }}{{ $css = printf "%s\n%s" $css (index . 0) }}{{ end }}
+{{ end }}
+{{ return $css }}

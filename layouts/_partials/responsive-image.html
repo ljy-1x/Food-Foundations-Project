@@ -1,0 +1,36 @@
+{{/* Responsive WebP image with width descriptors.
+  Src, Alt, Class: as in the theme's image partial.
+  Widths: candidate widths in pixels. Sizes: the HTML sizes attribute.
+  MaxHeight: optional rendered height cap in pixels, which also caps Sizes.
+  Quality: WebP quality. Loading: "lazy" (default) or "eager".
+*/}}
+{{ $image := resources.Get .Src }}
+{{ if not $image }}{{ errorf "responsive-image: %q not found in assets" .Src }}{{ else }}
+  {{ $quality := .Quality | default 65 }}
+  {{ $candidates := slice }}
+  {{ range .Widths }}
+    {{ if lt . $image.Width }}{{ $candidates = $candidates | append ($image.Resize (printf "%dx webp q%d" . $quality)) }}{{ end }}
+  {{ end }}
+  {{ if lt (len $candidates) (len .Widths) }}
+    {{/* The source is narrower than the largest request, so offer it at full size. */}}
+    {{ $candidates = $candidates | append ($image.Process (printf "webp q%d" $quality)) }}
+  {{ end }}
+  {{ $srcset := slice }}
+  {{ range $candidates }}{{ $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) }}{{ end }}
+  {{ $largest := index $candidates (sub (len $candidates) 1) }}
+  {{ $sizes := .Sizes }}
+  {{ with .MaxHeight }}
+    {{ $cap := math.Ceil (div (mul . (float $image.Width)) $image.Height) }}
+    {{ $sizes = replace $sizes "CAP" (printf "%.0fpx" $cap) }}
+  {{ end }}
+  <img
+    src="{{ $largest.RelPermalink }}"
+    srcset="{{ delimit $srcset ", " }}"
+    sizes="{{ $sizes }}"
+    loading="{{ .Loading | default "lazy" }}"
+    decoding="async"
+    class="{{ .Class }} img"
+    alt="{{ .Alt }}"
+    width="{{ $largest.Width }}"
+    height="{{ $largest.Height }}" />
+{{ end }}

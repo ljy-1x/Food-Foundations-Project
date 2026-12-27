@@ -2,6 +2,7 @@
 {{ $scripts := slice }}
 {{ $scriptsLazy := slice }}
 {{ range site.Params.plugins.js }}
+  {{ if not (partial "essentials/plugin-enabled.html" .) }}{{ continue }}{{ end }}
   {{ if findRE "^http" .link }}
     <script
       src="{{ .link | relURL }}"
@@ -21,26 +22,27 @@
 {{ $scripts = $scripts | append (resources.Get "js/main.js") }}
 {{ $scripts = $scripts | resources.Concat "js/script.js" }}
 
-{{ $scriptsLazy = $scriptsLazy | resources.Concat "js/script-lazy.js" }}
-
 {{ if hugo.IsProduction }}
   {{ $scripts = $scripts | minify | fingerprint }}
-  {{ $scriptsLazy = $scriptsLazy | minify | fingerprint }}
 {{ end }}
 
 {{/* scripts */}}
 <script
+  defer
   crossorigin="anonymous"
   integrity="{{ $scripts.Data.Integrity }}"
   src="{{ $scripts.RelPermalink }}"></script>
 
 {{/* scripts lazy */}}
-<script
-  defer
-  async
-  crossorigin="anonymous"
-  integrity="{{ $scriptsLazy.Data.Integrity }}"
-  src="{{ $scriptsLazy.RelPermalink }}"></script>
+{{ with $scriptsLazy }}
+  {{ $lazy := . | resources.Concat "js/script-lazy.js" }}
+  {{ if hugo.IsProduction }}{{ $lazy = $lazy | minify | fingerprint }}{{ end }}
+  <script
+    defer
+    crossorigin="anonymous"
+    integrity="{{ $lazy.Data.Integrity }}"
+    src="{{ $lazy.RelPermalink }}"></script>
+{{ end }}
 
 <!-- progressive web app -->
 {{/* https://github.com/gethugothemes/hugo-modules/tree/master/pwa */}}

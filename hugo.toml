@@ -126,12 +126,17 @@ notAlternative = true
 
 ############################# Plugins ##############################
 
+# `shortcodes` loads a plugin only when a page uses one of those shortcodes.
+# `features` loads it only when one of those params is enabled.
+
 # CSS Plugins
 [[params.plugins.css]]
 link = "plugins/swiper/swiper-bundle.css" # https://github.com/gethugothemes/hugo-modules/tree/master/gallery-slider
+shortcodes = ["gallery", "slider"]
 lazy = true
 [[params.plugins.css]]
 link = "plugins/glightbox/glightbox.css"
+shortcodes = ["gallery", "slider", "image"]
 # https://github.com/gethugothemes/hugo-modules/tree/master/gallery-slider
 lazy = true
 [[params.plugins.css]]
@@ -151,26 +156,34 @@ link = "js/search.js" # https://github.com/gethugothemes/hugo-modules/tree/maste
 lazy = false
 [[params.plugins.js]]
 link = "plugins/swiper/swiper-bundle.js"
+shortcodes = ["gallery", "slider"]
 # https://github.com/gethugothemes/hugo-modules/tree/master/gallery-slider
 lazy = false
 [[params.plugins.js]]
 link = "plugins/glightbox/glightbox.js" # https://github.com/gethugothemes/hugo-modules/tree/master/gallery-slider
+shortcodes = ["gallery", "slider", "image"]
 lazy = true
 [[params.plugins.js]]
 link = "js/gallery-slider.js" # https://github.com/gethugothemes/hugo-modules/tree/master/gallery-slider
+shortcodes = ["gallery", "slider", "image"]
 lazy = true
 [[params.plugins.js]]
 link = "plugins/cookie.js" # https://github.com/gethugothemes/hugo-modules/tree/master/components/cookie-consent
+features = ["cookies", "announcement"]
 lazy = false
 [[params.plugins.js]]
 link = "js/accordion.js" # https://github.com/gethugothemes/hugo-modules/tree/master/accordion
+shortcodes = ["accordion"]
 lazy = true
 [[params.plugins.js]] 
 link = "js/tab.js" # https://github.com/gethugothemes/hugo-modules/tree/master/accordion
+shortcodes = ["tab", "tabs"]
 lazy = true
 [[params.plugins.js]]
 link = "js/modal.js" # https://github.com/gethugothemes/hugo-modules/tree/master/modal
+shortcodes = ["modal"]
 lazy = true
 [[params.plugins.js]]
 link = "plugins/youtube-lite.js" # https://github.com/gethugothemes/hugo-modules/tree/master/videos
+shortcodes = ["youtube-lite", "vimeo-lite", "video"]
 lazy = true

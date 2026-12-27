@@ -8,7 +8,8 @@
             <h1 class="home-title mb-4 text-3xl md:text-4xl lg:text-5xl xl:text-h1">
               {{ .title | markdownify }}
             </h1>
-            <p class="home-text mb-8 text-base md:text-lg lg:text-xl">
+            {{/* The intro and poster stay out of the reveal effect: hiding them delays the largest paint. */}}
+            <p class="mb-8 text-base md:text-lg lg:text-xl">
               {{ .content | markdownify }}
             </p>
             <div class="home-text flex flex-wrap justify-center gap-3">
@@ -27,18 +28,20 @@
               {{ end }}
             </div>
           </div>
-          <div class="home-text col-12">
+          <div class="col-12">
             {{ $videoURL := "https://player.mux.com/PQcvcP68rdHw2JvPWalPj02UPXStujSYMx9zqYmO74iA?metadata-video-title=Food+Foundations+Project+%40+BxCM&video-title=Food+Foundations+Project+%40+BxCM&thumbnail-time=60" }}
             {{ $poster := resources.Get "images/IMG_7410.png" }}
-            {{ $small := $poster.Fill "480x270 webp q76" }}
-            {{ $large := $poster.Fill "960x540 webp q76" }}
+            {{ $small := $poster.Fill "480x270 webp q70" }}
+            {{ $medium := $poster.Fill "752x423 webp q70" }}
+            {{ $large := $poster.Fill "960x540 webp q70" }}
             <div class="mx-auto w-full text-center md:w-3/4" data-workshop-video>
               <a class="relative block aspect-video rounded-lg" href="{{ $videoURL }}" data-video-poster>
                 <img
                   class="h-full w-full rounded-lg object-cover"
                   src="{{ $small.RelPermalink }}"
-                  srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
-                  sizes="(min-width: 1280px) 960px, (min-width: 768px) 75vw, 100vw"
+                  srcset="{{ $small.RelPermalink }} 480w, {{ $medium.RelPermalink }} 752w, {{ $large.RelPermalink }} 960w"
+                  sizes="(min-width: 1280px) 960px, (min-width: 768px) 75vw, 90vw"
+                  fetchpriority="high"
                   width="960" height="540" alt="" />
                 <span class="absolute inset-x-3 bottom-3 flex justify-center">
                   <span class="btn btn-primary">Play the workshop video</span>
@@ -77,14 +80,17 @@
       <div class="container">
         <div class="row items-center justify-between">
           <div
-            class="home-image min-w-0 xl:px-4 {{ if not (modBool $i 2) }}
+            class="home-image {{ if eq $i 0 }}reveal-desktop-only{{ end }} min-w-0 xl:px-4 {{ if not (modBool $i 2) }}
               md:order-2
               lg:pr-4
             {{ else }}
               lg:pl-4
             {{ end }} md:col-5 mb-5 md:mb-2 xl:col-4">
             <div data-parallax data-parallax-direction="{{ if modBool $i 2 }}down{{ else }}up{{ end }}" data-parallax-speed="0.12">
-              {{ partial "image" (dict "Src" .image "Alt" (.alt | default .title) "Class" "home-image w-full rounded-lg md:h-[320px] md:object-cover xl:h-auto xl:w-auto xl:object-contain" "DisplaySM" "1040x" "DisplayMD" "640x") }}
+              {{ $class := "home-image w-full rounded-lg md:h-[320px] md:object-cover xl:h-auto xl:w-auto xl:object-contain" }}
+              {{/* The first image can sit above the fold on phones. */}}
+              {{ if eq $i 0 }}{{ $class = printf "reveal-desktop-only %s" $class }}{{ end }}
+              {{ partial "responsive-image" (dict "Src" .image "Alt" (.alt | default .title) "Class" $class "Widths" (slice 480 660 752 1040 1280) "Sizes" "(min-width: 768px) min(42vw, 640px), 90vw" "Loading" (cond (eq $i 0) "eager" "lazy")) }}
             </div>
           </div>
           <div {{ if not (modBool $i 2) }} data-slide-left {{ else }} data-slide-right {{ end }}
@@ -166,7 +172,7 @@
                         href="{{ .link | absURL }}"
                         {{ if strings.HasPrefix .link `http` }} target="_blank" rel="noopener"{{ end }}
                         style="background-color: {{ .button_color | default "transparent" }};">
-                        {{ partial "image" (dict "Src" .image "Alt" "" "Class" "mb-1 h-auto max-h-20 max-w-full object-contain md:mb-2 md:max-w-[180px]") }}
+                        {{ partial "responsive-image" (dict "Src" .image "Alt" "" "Class" "mb-1 h-auto max-h-20 max-w-full object-contain md:mb-2 md:max-w-[180px]" "Widths" (slice 128 160 240 360) "MaxHeight" 80 "Sizes" "(min-width: 768px) min(180px, CAP), min(28vw, CAP)" "Quality" 75) }}
                         <span class="sr-only">{{ .label }}</span>
                         </a>
                     {{ end }}
@@ -244,7 +250,7 @@
               lg:pl-4
             {{ end }} md:col-6 mb-6 xl:col-5">
             <div data-parallax data-parallax-direction="{{ if modBool $i 2 }}up{{ else }}down{{ end }}" data-parallax-speed="0.08">
-              {{ partial "image" (dict "Src" .image "Alt" (.alt | default .title) "Class" "home-image w-full rounded-lg md:h-[360px] md:object-cover xl:h-auto xl:w-auto xl:object-contain" "DisplaySM" "1040x" "DisplayMD" "640x") }}
+              {{ partial "responsive-image" (dict "Src" .image "Alt" (.alt | default .title) "Class" "home-image w-full rounded-lg md:h-[360px] md:object-cover xl:h-auto xl:w-auto xl:object-contain" "Widths" (slice 480 660 752 1040 1280) "Sizes" "(min-width: 1280px) min(42vw, 640px), (min-width: 768px) 50vw, 90vw") }}
             </div>
           </div>
           <div {{ if not (modBool $i 2) }} data-slide-left {{ else }} data-slide-right {{ end }}

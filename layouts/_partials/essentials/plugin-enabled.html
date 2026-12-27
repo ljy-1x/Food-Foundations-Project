@@ -1,0 +1,15 @@
+{{/* Returns whether a [[params.plugins]] entry is needed on this site.
+  shortcodes: load only when some page uses one of these shortcodes.
+  features: load only when one of these site params has enable = true.
+*/}}
+{{ $enabled := true }}
+{{ if or .shortcodes .features }}
+  {{ $enabled = false }}
+  {{ range .features }}
+    {{ if (index site.Params .).enable }}{{ $enabled = true }}{{ end }}
+  {{ end }}
+  {{ range $shortcode := .shortcodes }}
+    {{ range site.Pages }}{{ if .HasShortcode $shortcode }}{{ $enabled = true }}{{ end }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $enabled }}

@@ -13,7 +13,7 @@ testimonials:
     content_color: "#302008"
     button:
       enable: true
-      label: Learn more
+      label: Explore nutritional literacy
       link: /nutritional-literacy
       button_color: "#5C4218"
   - name: Food Exploration
@@ -26,7 +26,7 @@ testimonials:
     content_color: "#132B12"
     button:
       enable: true
-      label: Learn more
+      label: Discover food exploration
       link: /food-exploration
       button_color: "#1D3123"
   - name: Family & Community Engagement
@@ -39,7 +39,7 @@ testimonials:
     content_color: "#2B2317"
     button:
       enable: true
-      label: Learn more
+      label: See family engagement
       link: /family-community-engagement
       button_color: "#963D24"
 

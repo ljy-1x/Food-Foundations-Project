@@ -16,7 +16,7 @@
                     href="{{ .link | absURL }}"
                     aria-label="{{ .label }} {{ $name | plainify }}"
                     {{ if strings.HasPrefix .link `http` }}target="_blank" rel="noopener"{{ end }}
-                    style="background-color: {{ .button_color | default "#70C963" }}; border-color: {{ .button_color | default "#70C963" }}; color: {{ .button_text_color | default "#fff" }};">
+                    style="background-color: {{ .button_color | default "#70C963" }}; border-color: {{ .button_color | default "#70C963" }}; color: {{ .button_text_color | default "#040404" }};">
                     {{ .label }}
                   </a>
                 {{ end }}
