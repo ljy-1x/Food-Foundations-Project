@@ -1,14 +1,53 @@
-{{/* Takes Font Awesome CSS and returns it with only the icons this site uses.
+{{/* Takes Font Awesome CSS and returns it with only the icons this site uses,
+  drawn from inline SVGs so visitors do not download the icon fonts.
   Icons come from hugo_stats.json (templates), data/social.json, front matter
   and Markdown, so a new icon added in the editor is picked up on build.
+  If any SVG cannot be fetched during the build, the web fonts are kept.
 */}}
+{{ $all := . }}
 {{ $sources := slice (jsonify hugo.Data.social) }}
 {{ with resources.Get "notwatching/hugo_stats.json" }}{{ $sources = $sources | append .Content }}{{ end }}
 {{ range site.Pages }}{{ $sources = $sources | append (jsonify .Params.social) .RawContent }}{{ end }}
 {{ $used := findRE `fa-[a-z0-9-]+` (delimit $sources " ") | uniq }}
-{{ $iconRule := `\.fa-[a-z0-9-]+ \{\s*--fa: [^}]*\}\s*` }}
-{{ $css := . | replaceRE $iconRule "" | replaceRE `font-display: block` "font-display: swap" }}
-{{ range $used }}
-  {{ with findRE (printf `\.%s \{\s*--fa: [^}]*\}` .) $ 1 }}{{ $css = printf "%s\n%s" $css (index . 0) }}{{ end }}
+
+{{ $version := index (findRE `[0-9]+\.[0-9]+\.[0-9]+` $all 1) 0 }}
+{{ $base := printf "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@%s/svgs" $version }}
+{{ $fontRules := "" }}
+{{ $svgRules := "" }}
+{{ $complete := true }}
+{{ range $icon := $used }}
+  {{ with findRESubmatch (printf `\.%s \{\s*--fa: "\\([0-9a-f]+)"[^}]*\}` $icon) $all 1 }}
+    {{ $fontRules = printf "%s\n%s" $fontRules (index . 0 0) }}
+    {{/* Aliases such as fa-search share a code with the name of the SVG file. */}}
+    {{ $names := slice }}
+    {{ range findRESubmatch (printf `\.fa-([a-z0-9-]+) \{\s*--fa: "\\%s"` (index . 0 1)) $all }}
+      {{ $names = $names | append (index . 1) }}
+    {{ end }}
+    {{ $svg := "" }}
+    {{ range $name := $names }}
+      {{ range $style := slice "solid" "brands" }}
+        {{ if not $svg }}
+          {{ with try (resources.GetRemote (printf "%s/%s/%s.svg" $base $style $name)) }}
+            {{ if and (not .Err) .Value }}{{ $svg = .Value.Content }}{{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $svg }}
+      {{ $box := index (findRESubmatch `viewBox="0 0 ([0-9]+) ([0-9]+)"` . 1) 0 }}
+      {{ $width := div (float (index $box 1)) (float (index $box 2)) }}
+      {{ $svgRules = printf "%s\n.%s::before { content: \"\"; display: inline-block; width: %.4fem; height: 1em; vertical-align: -0.125em; background: currentColor; -webkit-mask: var(--fa-svg) center / contain no-repeat; mask: var(--fa-svg) center / contain no-repeat; --fa-svg: url(\"data:image/svg+xml;base64,%s\"); }" $svgRules $icon $width (base64Encode .) }}
+    {{ else }}
+      {{ $complete = false }}
+      {{ warnf "icons: no SVG found for %s, keeping the icon fonts" $icon }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $css := $all | replaceRE `\.fa-[a-z0-9-]+ \{\s*--fa: [^}]*\}\s*` "" }}
+{{ if $complete }}
+  {{ $css = printf "%s%s" ($css | replaceRE `@font-face \{[^}]*\}\s*` "") $svgRules }}
+{{ else }}
+  {{ $css = printf "%s%s" ($css | replaceRE `font-display: block` "font-display: swap") $fontRules }}
 {{ end }}
 {{ return $css }}

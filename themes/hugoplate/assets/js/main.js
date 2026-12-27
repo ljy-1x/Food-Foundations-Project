@@ -126,6 +126,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const homeRevealItems = document.querySelectorAll(revealSelector);
 
   if (homeRevealItems.length && "IntersectionObserver" in window) {
+    // Content on the first screen stays visible: hiding it would delay the largest paint.
+    const firstScreenItems = Array.from(homeRevealItems).filter(
+      (item) =>
+        !item.closest(".week-row") &&
+        item.getBoundingClientRect().top < window.innerHeight
+    );
+    firstScreenItems.forEach((item) => item.classList.add("reveal-skip"));
     document.documentElement.classList.add("reveal-enabled");
 
     const revealItem = (item) => {
@@ -151,7 +158,9 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     homeRevealItems.forEach((item) => {
-      if (!item.closest(".week-row")) observer.observe(item);
+      if (!item.closest(".week-row") && !item.classList.contains("reveal-skip")) {
+        observer.observe(item);
+      }
     });
   }
 

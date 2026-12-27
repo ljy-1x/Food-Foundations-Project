@@ -124,6 +124,12 @@ isPlainText = true
 notAlternative = true
 
 
+############################# Security #############################
+# Lets the build copy the Google Fonts files into the site.
+[security.http]
+mediaTypes = ["^font/woff2$"]
+
+
 ############################# Plugins ##############################
 
 # `shortcodes` loads a plugin only when a page uses one of those shortcodes.

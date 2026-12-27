@@ -7,7 +7,7 @@
           {{ if $image }}
             <figure class="mb-6 md:mb-10">
               <div class="media-frame aspect-video w-full md:h-64 md:aspect-auto overflow-hidden rounded-lg">
-                {{ partial "image" (dict "Src" $image "Context" .Page "Alt" (.Params.image_alt | default .Title) "Class" "!h-full !w-full block object-cover object-center") }}
+                {{ partial "responsive-image" (dict "Src" $image "Context" .Page "Alt" (.Params.image_alt | default .Title) "Class" "!h-full !w-full block object-cover object-center" "Widths" (slice 480 660 752 1040 1280 1600) "Sizes" "(min-width: 1024px) 80vw, 90vw" "Loading" "eager" "FetchPriority" "high") }}
               </div>
               {{ with .Params.image_credit }}
                 <figcaption class="content mt-2 text-sm">{{ . | markdownify }}</figcaption>
@@ -43,12 +43,12 @@
           <div class="row items-start justify-between">
             {{ with .GetTerms "tags" }}
               <div class="lg:col-6 mb-6 flex flex-wrap items-center gap-y-2 md:mb-10 lg:mb-0">
-                <h5 class="mr-3">{{ T "tags" | default "Tags" }} :</h5>
+                <h2 class="h5 mr-3">{{ T "tags" | default "Tags" }} :</h2>
                 <ul>
                   {{ range . }}
                     <li class="inline-block">
                       <a
-                        class="bg-light hover:bg-primary dark:bg-darkmode-light dark:hover:bg-darkmode-primary dark:hover:text-text-dark m-1 block rounded px-3 py-1 hover:text-white"
+                        class="bg-light hover:bg-primary dark:bg-darkmode-light dark:hover:bg-darkmode-primary dark:hover:text-text-dark m-1 block rounded px-3 py-1 hover:text-text-dark"
                         href="{{ .RelPermalink }}">
                         {{ .LinkTitle }}
                       </a>
@@ -58,7 +58,7 @@
               </div>
             {{ end }}
             <div class="lg:col-6 flex flex-wrap items-center gap-y-2 lg:justify-end">
-              <h5>{{ T "share" | default "Share" }} :</h5>
+              <h2 class="h5">{{ T "share" | default "Share" }} :</h2>
               {{ partial "social-share" (dict "Context" . "Class" "share-icons" "Title" .Title "Whatsapp" false "Telegram" false "Linkedin" false "Pinterest" false "Tumblr" false "Vk" false "Reddit" false) }}
             </div>
           </div>

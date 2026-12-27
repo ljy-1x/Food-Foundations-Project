@@ -128,7 +128,7 @@ html {
     animation: home-title-fade 562.5ms ease-out both;
   }
 
-  .reveal-enabled :is(.home-image, .home-text, [data-slide-left], [data-slide-right]) {
+  .reveal-enabled :is(.home-image, .home-text, [data-slide-left], [data-slide-right]):not(.reveal-skip) {
     opacity: 0;
   }
 
@@ -144,13 +144,6 @@ html {
   .reveal-enabled :is(.home-image, .home-text, [data-slide-left], [data-slide-right]):focus-within {
     opacity: 1;
     animation: none;
-  }
-
-  @media (max-width: 767px) {
-    .reveal-enabled .reveal-desktop-only.home-image {
-      opacity: 1;
-      animation: none;
-    }
   }
 
   @media (min-width: 768px) {
@@ -201,6 +194,7 @@ html {
     line-height: 1.25;
   }
 
+  .topic-page h2.topic-card-title,
   .topic-page h3,
   .topic-page .content h3 {
     font-size: 1.5rem;

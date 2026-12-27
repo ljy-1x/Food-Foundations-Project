@@ -30,9 +30,9 @@
                             {{ end }}
                             <div>
                             <div class="min-w-0">
-                                <h3 class="break-words text-xl md:text-2xl font-primary font-semibold leading-tight" style="color: {{ .name_color | default "#3D1B19" }};">
+                                <h2 class="topic-card-title break-words text-xl md:text-2xl font-primary font-semibold leading-tight" style="color: {{ .name_color | default "#3D1B19" }};">
                                 {{ .name }}
-                                </h3>
+                                </h2>
                             </div>
                             </div>
                             <blockquote class="mt-8 flex-grow" style="color: {{ .content_color | default "#3D1B19" }};">
@@ -75,9 +75,9 @@
                     class="{{ if not (modBool $i 2) }}
                     md:order-1
                     {{ end }} container-border min-w-0 md:col-7 lg:col-7" style="background-color: {{ .background_color | default "#f8f9fa" }}; border-radius: {{ .border_radius | default "1.5rem" }}; padding: 1.5rem;">
-                    <h3 class="mb-4 mt-3 text-2xl md:text-3xl leading-tight" style="color:#302615">
+                    <h2 class="topic-card-title mb-4 mt-3 text-2xl md:text-3xl leading-tight" style="color:#302615">
                     {{ .title | markdownify }}
-                    </h3>
+                    </h2>
                     <p class="mb-8 text-base md:text-lg" style="color:#302615">
                     {{ .content | markdownify }}
                     </p>

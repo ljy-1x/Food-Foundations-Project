@@ -1,7 +1,7 @@
 <div class="container-border bg-light dark:bg-darkmode-light rounded p-8 text-center">
   {{ $image:= .Params.image }}
   {{ if $image }}
-    {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "Class" "media-unframed mx-auto mb-6 rounded" "size" "120x120") }}
+    {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "Class" "media-unframed mx-auto mb-6 rounded !w-[120px] !h-[120px]" "Size" "240x240") }}
   {{ else if .Params.Email }}
     <img
       class="media-unframed mx-auto mb-6 rounded"
@@ -10,9 +10,9 @@
       width="120"
       src="https://www.gravatar.com/avatar/{{ md5 .Params.email }}?s=128&pg&d=identicon" />
   {{ end }}
-  <h4 class="mb-3">
+  <h2 class="h4 mb-3">
     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-  </h4>
+  </h2>
   {{ $position := .Params.position }}
   {{ if $position }}
     {{ $positionColor := .Params.position_color | default "" }}
@@ -27,7 +27,7 @@
     {{ range .Params.social }}
       <li>
         <a href="{{ .link | safeURL }}" target="_blank" rel="noopener nofollow">
-          <span class="sr-only">{{ .title }}</span>
+          <span class="sr-only">{{ $.Title }} on {{ .title | default .name }}</span>
           <i class="{{ .icon }}"></i>
         </a>
       </li>

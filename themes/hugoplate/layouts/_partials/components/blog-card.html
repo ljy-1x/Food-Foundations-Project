@@ -1,8 +1,16 @@
+{{/* Pass a page, or a dict with Page and Priority ("high" or "eager") for cards on the first screen. */}}
+{{ $page := . }}
+{{ $priority := "" }}
+{{ if reflect.IsMap . }}
+  {{ $page = .Page }}
+  {{ $priority = .Priority }}
+{{ end }}
+{{ with $page }}
 <div class="container-border h-full rounded-xl bg-body p-5 md:p-6 dark:bg-darkmode-body">
   {{ $image:= .Params.image }}
   {{ if $image }}
     <div class="media-frame mb-4 aspect-video w-full md:mb-6 md:h-64 md:aspect-auto overflow-hidden rounded-lg">
-      {{ partial "image" (dict "Src" $image "Context" .Page "Alt" (.Params.image_alt | default .Title) "Class" "!h-full !w-full block object-cover object-center" "DisplaySM" "1040x") }}
+      {{ partial "responsive-image" (dict "Src" $image "Context" .Page "Alt" (.Params.image_alt | default .Title) "Class" "!h-full !w-full block object-cover object-center" "Widths" (slice 330 480 660 752 1040) "Sizes" "(min-width: 1024px) 28vw, (min-width: 768px) 42vw, 80vw" "Quality" 55 "Loading" (cond (ne $priority "") "eager" "lazy") "FetchPriority" (cond (eq $priority "high") "high" "")) }}
     </div>
   {{ end }}
   <p class="font-secondary text-2xl mb-3">
@@ -25,7 +33,8 @@
     </ul>
   {{ end }}
   <p class="mb-6">{{ .Description | default .Summary | plainify }}</p>
-  <a class="btn btn-outline-primary btn-sm" href="{{ .RelPermalink }}" aria-label="Read more about {{ .Title }}">
-    {{ T "read_more" | default "Read More" }}
+  <a class="btn btn-outline-primary btn-sm" href="{{ .RelPermalink }}">
+    {{ T "read_more" | default "Read More" }}<span class="sr-only"> about {{ .Title }}</span>
   </a>
 </div>
+{{ end }}

@@ -1,0 +1,30 @@
+{{/* Self-hosts the Google Fonts named in data/theme.json.
+  Returns a dict with "css" (inline @font-face rules) and "preload" (Latin files).
+  If Google Fonts cannot be reached during the build, "css" is empty and
+  style.html falls back to Google's stylesheet.
+*/}}
+{{ $css := "" }}
+{{ $preload := slice }}
+{{/* Google sends WOFF2 only to browsers it recognizes. */}}
+{{ $agent := "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" }}
+{{ with try (resources.GetRemote . (dict "headers" (dict "User-Agent" $agent))) }}
+  {{ if or .Err (not .Value) }}
+    {{ warnf "fonts: using Google's stylesheet: %v" .Err }}
+  {{ else }}
+    {{ $css = .Value.Content }}
+    {{ $latin := findRE `(?s)/\* latin \*/.*?\}` $css }}
+    {{ range findRE `https://fonts\.gstatic\.com/[^)]+` $css | uniq }}
+      {{ $url := . }}
+      {{ with try (resources.GetRemote $url) }}
+        {{ if or .Err (not .Value) }}
+          {{ warnf "fonts: %s stays on Google: %v" $url .Err }}
+        {{ else }}
+          {{ $file := .Value | resources.Copy (printf "fonts/%s" (path.Base $url)) }}
+          {{ $css = replace $css $url $file.RelPermalink }}
+          {{ if in (delimit $latin "") $url }}{{ $preload = $preload | append $file.RelPermalink }}{{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return dict "css" $css "preload" $preload }}

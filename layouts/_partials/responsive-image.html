@@ -3,8 +3,11 @@
   Widths: candidate widths in pixels. Sizes: the HTML sizes attribute.
   MaxHeight: optional rendered height cap in pixels, which also caps Sizes.
   Quality: WebP quality. Loading: "lazy" (default) or "eager".
+  FetchPriority, Width, Height: optional HTML attributes.
+  Context: optional page, to also find images stored beside it.
 */}}
 {{ $image := resources.Get .Src }}
+{{ if and (not $image) .Context }}{{ $image = .Context.Resources.GetMatch .Src }}{{ end }}
 {{ if not $image }}{{ errorf "responsive-image: %q not found in assets" .Src }}{{ else }}
   {{ $quality := .Quality | default 65 }}
   {{ $candidates := slice }}
@@ -29,8 +32,9 @@
     sizes="{{ $sizes }}"
     loading="{{ .Loading | default "lazy" }}"
     decoding="async"
+    {{ with .FetchPriority }}fetchpriority="{{ . }}"{{ end }}
     class="{{ .Class }} img"
     alt="{{ .Alt }}"
-    width="{{ $largest.Width }}"
-    height="{{ $largest.Height }}" />
+    width="{{ .Width | default $largest.Width }}"
+    height="{{ .Height | default $largest.Height }}" />
 {{ end }}

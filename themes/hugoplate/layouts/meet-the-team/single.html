@@ -6,7 +6,7 @@
         <div class="lg:col-4 text-center">
           {{ $image:= .Params.image }}
           {{ if $image }}
-            {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "Class" "media-unframed mx-auto" "Size" "200x200") }}
+            {{ partial "image" (dict "Src" $image "Context" .Page "Alt" .Title "Class" "media-unframed mx-auto !w-[200px] !h-[200px]" "Size" "400x400") }}
           {{ else if .Params.Email }}
             <img
               class="media-unframed mx-auto"
@@ -26,7 +26,7 @@
                   href="{{ .link | safeURL }}"
                   target="_blank"
                   rel="noopener nofollow">
-                  <span class="sr-only">{{ .title }}</span>
+                  <span class="sr-only">{{ $.Title }} on {{ .title | default .name }}</span>
                   <i class="{{ .icon }}"></i>
                 </a>
               </li>

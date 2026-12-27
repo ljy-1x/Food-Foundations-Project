@@ -13,7 +13,7 @@
                     </div>
                     <div class="min-w-0 lg:w-1/2" data-slide-right>
                         {{ if .Params.image }}
-                        {{ partial "image" (dict "Src" .Params.image "Context" .Page "Alt" .Title "Class" "mx-auto h-auto max-h-[200px] w-auto max-w-full rounded-lg object-contain lg:max-h-[450px]") }}
+                        {{ partial "responsive-image" (dict "Src" .Params.image "Context" .Page "Alt" .Title "Class" "mx-auto h-auto max-h-[200px] w-auto max-w-full rounded-lg object-contain lg:max-h-[450px]" "Widths" (slice 300 480 660 900 1200) "MaxHeight" 450 "Sizes" "(min-width: 1024px) min(42vw, CAP), min(85vw, calc(CAP * 0.45))" "Loading" "eager") }}
                         {{ end }}
                     </div>
                 </div>

@@ -1,21 +1,19 @@
 <!-- DNS preconnect -->
 <meta http-equiv="x-dns-prefetch-control" content="on" />
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-
 <!-- google fonts -->
 {{ $pf:= hugo.Data.theme.fonts.font_family.primary }}
 {{ $sf:= hugo.Data.theme.fonts.font_family.secondary }}
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<script>
-  (function () {
-    const googleFont = document.createElement("link");
-    googleFont.href = "https://fonts.googleapis.com/css2?family={{$pf | safeURL}}{{with $sf}}&family={{. | safeURL}}{{end}}&display=swap";
-    googleFont.type = "text/css";
-    googleFont.rel = "stylesheet";
-    document.head.appendChild(googleFont);
-  })();
-</script>
+{{ $fontURL := printf "https://fonts.googleapis.com/css2?family=%s" (replace $pf " " "+") }}
+{{ with $sf }}{{ $fontURL = printf "%s&family=%s" $fontURL (replace . " " "+") }}{{ end }}
+{{ $fontURL = printf "%s&display=swap" $fontURL }}
+{{ $fonts := partialCached "essentials/fonts.html" $fontURL $fontURL }}
+{{ range $fonts.preload }}
+  <link rel="preload" href="{{ . }}" as="font" type="font/woff2" crossorigin />
+{{ end }}
+{{ if not $fonts.css }}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="{{ $fontURL | safeURL }}" media="print" onload="this.media='all'; this.onload=null;" />
+{{ end }}
 
 <!-- main styles -->
 {{ $styles := slice }}
@@ -50,18 +48,22 @@
 {{ $stylesLazy = partial "essentials/icon-css.html" $stylesLazy.Content | resources.FromString "css/style-lazy.css" }}
 
 {{ if hugo.IsProduction }}
-  {{ $styles = $styles | fingerprint }}
   {{ $stylesLazy = $stylesLazy | minify | fingerprint }}
 {{ end }}
 
 
-<!-- link main style -->
-<link
-  href="{{ $styles.RelPermalink }}"
-  integrity="{{ $styles.Data.Integrity }}"
-  rel="stylesheet" />
+<!-- main style: inlined in production so the first paint needs no extra request -->
+{{ with $fonts.css }}<style>{{ . | safeCSS }}</style>{{ end }}
+{{ if hugo.IsProduction }}
+  <style>{{ $styles.Content | safeCSS }}</style>
+{{ else }}
+  <link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
+{{ end }}
 
 <!-- link lazy style -->
+{{ if in $stylesLazy.Content "cdnjs.cloudflare.com" }}
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+{{ end }}
 <link
   rel="stylesheet"
   href="{{ $stylesLazy.RelPermalink }}"

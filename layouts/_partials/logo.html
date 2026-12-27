@@ -1,0 +1,13 @@
+{{/* Site logo at 1x and 2x of params.logo_width. */}}
+{{ $width := int (replaceRE `px|x` "" site.Params.logo_width) }}
+{{ $source := resources.Get site.Params.logo }}
+{{ partial "responsive-image" (dict
+  "Src" site.Params.logo
+  "Alt" site.Params.logo_text
+  "Widths" (slice $width (mul $width 2))
+  "Sizes" (printf "%dpx" $width)
+  "Width" $width
+  "Height" (int (math.Round (div (mul (float $width) $source.Height) $source.Width)))
+  "Quality" 75
+  "Loading" "eager")
+}}
